@@ -31,7 +31,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_Attack);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_HitEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_Hit);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_DoNothingEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_DoNothing);
+
+void WALBOSB_DoNothing(Instance *instance)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_GeneralDeathEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", WALBOSB_GeneralDeath);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSB", func_8C111C00);

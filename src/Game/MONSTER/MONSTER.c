@@ -8,7 +8,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_DeadEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_Dead);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_MissileHitEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_MissileHit);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_BirthEntry);
+
+void MON_BirthEntry(Instance *instance)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_Birth);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_ParryEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_Parry);
@@ -54,8 +58,15 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_HideEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_Hide);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_SurpriseAttackEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_SurpriseAttack);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_EnvironmentDamageEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_EnvironmentDamage);
+
+void MON_EnvironmentDamageEntry(Instance *instance)
+{
+}
+
+void MON_EnvironmentDamage(Instance *instance)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_MonsterGlow);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_GeneralDeathEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSTER", MON_GeneralDeath);

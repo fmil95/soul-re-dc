@@ -7,6 +7,7 @@ Writes:
   asm/nonmatchings/...         one .s per function of every `functions` segment (tools/gen_asm.py)
   build/<name>.ld              linker script placing every segment at its address
   build/<name>.objs            list of object files the link needs (one per line)
+  build/expected/<file>.s      .include list of a game file's original asm (asm-differ target, `make expected`)
 
 Usage: split.py config/1st_read.toml
 """
@@ -44,13 +45,20 @@ def disassembly_listing(rom, vram, start, stop, name):
 
 
 def lib_symbols(rom, katana, taken):
-    """Names for SDK library functions (unique names only, never clashing with game functions)."""
+    """Names for SDK library functions and data (unique names only, never clashing with game functions).
+
+    config/sdk_symbols.csv (tools/gen_sdk_symbols.py: every global of the CRI/Katana/GNU objects located in the
+    binary) wins over the older .text-only scan in psx_match.dc_lib_names."""
     try:
         import psx_match
         found = psx_match.dc_lib_names(rom, katana)
     except Exception as e:  # noqa: BLE001 - names are cosmetic
         print(f"warning: no SDK library names ({e})")
-        return {}
+        found = {}
+    import gen_sdk_symbols
+    for addr, nm, row in gen_sdk_symbols.read():
+        if row["bind"] == "global":
+            found[addr] = nm
     by_name = {}
     for addr, nm in found.items():
         by_name.setdefault(nm, set()).add(addr)
@@ -65,6 +73,18 @@ def split_functions(rom, vram, start, stop, seg, cfg):
     listing = disassembly_listing(rom, vram, start, stop, seg["name"])
     libs = lib_symbols(rom, cfg["binary"].get("katana", "KATANA"), {n for _, _, n in funcs})
     files, data_syms, written = gen_asm.generate(rom, seg["functions"], listing=listing, lib_names=libs)
+    # Target objects for asm-differ (expected/build/src/<file>.o, `make expected`): the original asm of every
+    # function of the file, whatever the C currently contains.
+    by_file = {}
+    for _, fl, nm in funcs:
+        by_file.setdefault(fl, []).append(nm)
+    for fl, names in by_file.items():
+        path = f"build/expected/{fl}.s"
+        text = "".join(f'\t.include "asm/nonmatchings/{fl}/{nm}.s"\n' for nm in names)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if not os.path.exists(path) or open(path).read() != text:
+            with open(path, "w", newline="\n") as f:
+                f.write(text)
     for addr, nm in libs.items():
         data_syms["_" + nm] = addr
     print(f"{seg['name']}: {len(funcs)} functions in {len(files)} files, {written} asm files updated")
@@ -103,7 +123,9 @@ def main():
         kind = s["kind"]
         if kind == "bin":
             obj = f"build/bin/{s['name']}.o"
-            blob = bin2elf.build(rom[start - vram:stop - vram], s.get("section", ".data"), f"__seg_{s['name']}", 4)
+            # Alignment 1: every segment has an explicit address, and library sections may start anywhere
+            # (SHC packs CSG/DSG at 2- or 1-byte boundaries); any larger alignment would make ld pad.
+            blob = bin2elf.build(rom[start - vram:stop - vram], s.get("section", ".data"), f"__seg_{s['name']}", 1)
             if not os.path.exists(obj) or open(obj, "rb").read() != blob:
                 with open(obj, "wb") as f:
                     f.write(blob)

@@ -30,4 +30,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/KAIN", KAIN_Pursue);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/KAIN", KAIN_HitEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/KAIN", KAIN_Hit);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/KAIN", KAIN_DoNothingEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/KAIN", func_8C0F7A40);
+
+void func_8C0F7A40(void)
+{
+}

@@ -12,11 +12,29 @@ INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08EAE0);
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", LIGHT_DrawShadow);
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08ED20);
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F000);
-INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F0C0);
-INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F0E0);
-INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F100);
-INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F120);
-INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F140);
+
+void func_8C08F0C0(void)
+{
+}
+
+void func_8C08F0E0(void)
+{
+}
+
+int func_8C08F100(void)
+{
+    return 0;
+}
+
+int func_8C08F120(void)
+{
+    return 0;
+}
+
+void func_8C08F140(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F160);
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F240);
 INCLUDE_ASM("asm/nonmatchings/Game/LIGHT3D", func_8C08F2A0);

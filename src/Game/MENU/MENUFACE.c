@@ -6,3 +6,5 @@ INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", func_8C0E36A0);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", func_8C0E36E0);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", MENUFACE_ChangeStateRandomly);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", MENUFACE_RefreshFaces);
+INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", func_8C0E3960);
+INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENUFACE", func_8C0E3980);

@@ -5,7 +5,9 @@ INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5760);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E57C0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5820);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5860);
+INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5880);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E58C0);
+INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E58E0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_GetElapsedTime);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5960);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E59A0);
@@ -17,9 +19,22 @@ INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5AE0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5B40);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_InterpToKeylistFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5C40);
-INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5C80);
-INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5CA0);
-INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5CC0);
+
+int func_8C0E5C80(void)
+{
+    return 0;
+}
+
+int func_8C0E5CA0(void)
+{
+    return 0;
+}
+
+int func_8C0E5CC0(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5CE0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5D40);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E5DA0);
@@ -83,9 +98,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E6EC0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_EnableController);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E6FE0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_DisableController);
+INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E7060);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_InterpDisableController);
+INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E71A0);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_IsControllerActive);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_IsControllerInterpolating);
+INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E7280);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_GetControllerCurrentInterpVector);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E7400);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_SetControllerCallbackData);
@@ -135,7 +153,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_GetSectionWithSeg);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_SegmentHasActiveChannels);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_GetSegChannelValue);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2Anim_GetRootMotionFromTimeForDuration);
-INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", func_8C0E9E80);
+
+void func_8C0E9E80(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2AnimSection_SwitchToKeylistAtTime);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2AnimSection_JumpToTime);
 INCLUDE_ASM("asm/nonmatchings/Game/G2/ANIMG2", G2AnimSection_UpdateOverInterval);

@@ -34,7 +34,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_StopLighting);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_StopBurning);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_EndBurning);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", StopPhysOb);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", func_8C098820);
+
+void func_8C098820(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", InitPhysicalObject);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", ProcessPhysicalObject);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PhysicalObjectQuery);

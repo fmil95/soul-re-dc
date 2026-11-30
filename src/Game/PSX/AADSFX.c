@@ -23,4 +23,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADSFX", func_8C0B8F80);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADSFX", func_8C0B8FC0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADSFX", func_8C0B9060);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADSFX", func_8C0B9080);
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADSFX", func_8C0B90C0);
+
+void func_8C0B90C0(void)
+{
+}

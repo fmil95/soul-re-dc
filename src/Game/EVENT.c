@@ -17,7 +17,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_InitTimers);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_InitTerrainMovement);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_GetNextTerrainMove);
-INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C06E5C0);
+
+void func_8C06E5C0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_ProcessMovingWater);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_DoProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_BSPProcess);
@@ -42,6 +46,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_Addvector3dToStack);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_ChangeOperandRotation3d);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C06F3C0);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_AddSubListObjectToStack);
+INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C06F460);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C06F4C0);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_StackDuplicate);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_TransformTGroupAttribute);
@@ -111,9 +116,21 @@ INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_FixPuzzlesForStream);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_AddStreamToInstanceList);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_RemoveStreamToInstanceList);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_RelocateInstanceList);
-INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_PrintVars);
+
+void EVENT_PrintVars(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_ExecuteActionCommand);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_GetScalerValueFromOperand);
 INCLUDE_ASM("asm/nonmatchings/Game/EVENT", EVENT_TransformOperand);
-INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C076AE0);
-INCLUDE_ASM("asm/nonmatchings/Game/EVENT", func_8C076B00);
+
+int func_8C076AE0(void)
+{
+    return 0;
+}
+
+int func_8C076B00(void)
+{
+    return 0;
+}

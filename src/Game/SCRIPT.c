@@ -29,13 +29,23 @@ INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3360);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", SCRIPT_FadeOutProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", ScriptKillInstance);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3540);
-INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3580);
+
+int func_8C0A3580(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A35A0);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3600);
+INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3640);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A36E0);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3860);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3980);
+INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3A00);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3A40);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3A80);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3BA0);
+INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3C00);
+INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3C20);
 INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3C60);
+INCLUDE_ASM("asm/nonmatchings/Game/SCRIPT", func_8C0A3CE0);

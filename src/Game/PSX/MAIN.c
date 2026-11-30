@@ -33,3 +33,4 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/MAIN", MAIN_StartGame);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/MAIN", MAIN_DoMainMenu);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/MAIN", func_8C0BC560);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/MAIN", MainG2);
+INCLUDE_ASM("asm/nonmatchings/Game/PSX/MAIN", func_8C0BCD60);

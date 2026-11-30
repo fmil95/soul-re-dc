@@ -11,11 +11,19 @@ INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118600);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118640);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118680);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C1186C0);
-INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118700);
+
+void func_8C118700(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118720);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C1187E0);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", LOAD_GetBigFileEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", LOAD_DoesFileExist);
-INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C1189C0);
+
+void func_8C1189C0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C1189E0);
 INCLUDE_ASM("asm/nonmatchings/Game/LOAD3D", func_8C118AC0);

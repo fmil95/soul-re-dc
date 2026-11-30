@@ -14,17 +14,113 @@ are DC-only and named dc/unk_<ADDR>.
 Function names: PSX name when the function matched a PSX function of the file it was assigned to,
 otherwise func_<ADDR>.
 
+Function starts the pointer scan cannot see (never called or referenced: dead code the source still has) are
+found by following the code: after a function's last `rts` and its delay slot, skip the literal pool and the
+nop padding; a 32-byte aligned instruction there that no earlier branch or jump table reaches is a new function.
+
 Usage: gen_functions.py [--rom rom/1ST_READ.BIN] [--match config/psx_match.csv] [--out config/functions.csv]
 The output is meant to be edited by hand afterwards (renames, re-splits); re-running overwrites it.
+
+       gen_functions.py --add-missing     add the unreferenced functions to the existing config/functions.csv
+                                          (each joins the file of the function it was hidden in, as func_<ADDR>)
 """
 import argparse
 import collections
 import csv
+import os
 import struct
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sh4  # noqa: E402
 
 VRAM = 0x8C010000
 GAME_TEXT = (0x8C05AC20, 0x8C12A9E0)
-PUSHES = {0x2F86, 0x2F96, 0x2FA6, 0x2FB6, 0x2FC6, 0x2FD6, 0x2FE6, 0x4F22}  # mov.l rN,@-r15 / sts.l pr
+
+
+def _table_targets(hw, rom, lo, hi):
+    """Targets of the braf jump tables (mova T,r0 ; mov.[bw] @(r0,rX),rN [; extu] ; braf rN) in [lo, hi)."""
+    out = set()
+    for pc in range(lo, hi, 2):
+        if hw(pc) & 0xF0FF != 0x0023:
+            continue
+        for b in range(pc - 2, max(lo, pc - 48) - 2, -2):
+            i = sh4.decode(hw(b), b)
+            if i is None or i.kind in ("branch", "jump") or i.delay:
+                break
+            if i.kind != "mova":
+                continue
+            ops = [hw(x) for x in range(b, pc, 2)]
+            size = 2 if any(o & 0xF00F == 0x000D for o in ops) else 1
+            unsigned = any(o & 0xF00F == 0x600C for o in ops)
+            for k in range(256):
+                ea = i.target + k * size
+                v = struct.unpack_from("<h" if size == 2 else ("<B" if unsigned else "<b"), rom, ea - VRAM)[0]
+                d = pc + 4 + v
+                if d & 1 or not lo <= d < hi + 0x4000:
+                    break
+                out.add(d)
+            break
+    return out
+
+
+def hidden_starts(rom, starts, lo=GAME_TEXT[0], hi=GAME_TEXT[1]):
+    """Function starts inside the ranges between `starts` (sorted) that nothing references."""
+    def hw(a):
+        return struct.unpack_from("<H", rom, a - VRAM)[0]
+
+    found = []
+    bounds = sorted(set(starts) | {hi})
+    for a, nxt in zip(bounds, bounds[1:]):
+        if not lo <= a < hi:
+            continue
+        fn, pc, data, maxt, last_rts = a, a, set(), a, None
+        while pc < nxt:
+            if pc not in data:
+                i = sh4.decode(hw(pc), pc)
+                if i is not None:
+                    if i.kind in ("pcrel_l", "mova"):
+                        data.update((i.target, i.target + 2))
+                    elif i.kind == "pcrel_w":
+                        data.add(i.target)
+                    elif i.kind == "branch":
+                        maxt = max(maxt, i.target)
+                    if i.mnem == "rts":
+                        last_rts = pc
+                if (pc > fn and pc % 32 == 0 and last_rts is not None and last_rts + 4 <= pc and maxt < pc
+                        and all(x in data or hw(x) == 0x0009 for x in range(last_rts + 4, pc, 2))
+                        and hw(pc) not in (0x0000, 0x0009) and i is not None
+                        and not any(t >= pc for t in _table_targets(hw, rom, fn, pc))):
+                    found.append(pc)
+                    fn, data, maxt, last_rts = pc, set(), pc, None
+            pc += 2
+    return found
+
+
+def add_missing(rom, path):
+    """Insert hidden functions into an existing functions.csv, keeping everything else as it is."""
+    lines = open(path).read().splitlines()
+    head = [l for l in lines if l.startswith("#")]
+    rows = list(csv.DictReader(l for l in lines if not l.startswith("#")))
+    known = sorted(int(r["addr"], 16) for r in rows)
+    new = []
+    while True:  # a split-off function can hide another one after it
+        more = [x for x in hidden_starts(rom, sorted(set(known) | set(new))) if x not in new and x not in known]
+        if not more:
+            break
+        new = sorted(new + more)
+    by_addr = {int(r["addr"], 16): r for r in rows}
+    for a in new:
+        owner = by_addr[max(k for k in known if k < a)]
+        by_addr[a] = {"addr": f"{a:08X}", "file": owner["file"], "name": f"func_{a:08X}",
+                      "psx_file": owner["psx_file"], "psx_hint": ""}
+    cols = ["addr", "file", "name", "psx_file", "psx_hint"]
+    with open(path, "w", newline="\n") as f:
+        f.write("\n".join(head) + "\n" + ",".join(cols) + "\n")
+        for a in sorted(by_addr):
+            f.write(",".join(by_addr[a].get(c, "") or "" for c in cols) + "\n")
+    print(f"{path}: added {len(new)} unreferenced functions")
+    return new
 
 
 def dc_path(psx_file):
@@ -44,20 +140,26 @@ def main():
     ap.add_argument("--rom", default="rom/1ST_READ.BIN")
     ap.add_argument("--match", default="config/psx_match.csv")
     ap.add_argument("--out", default="config/functions.csv")
+    ap.add_argument("--add-missing", action="store_true", help="add unreferenced functions to the existing --out")
     a = ap.parse_args()
     rom = open(a.rom, "rb").read()
 
     def hw(addr):
         return struct.unpack_from("<H", rom, addr - VRAM)[0]
 
+    if a.add_missing:
+        add_missing(rom, a.out)
+        return
+
     rows = {int(r["dc_addr"], 16): r for r in csv.DictReader(open(a.match))}
 
-    # extra function starts the pointer scan cannot see (never called / referenced): a 32-byte aligned
-    # address after padding that starts with a register push
+    # function starts the pointer scan cannot see (never called / referenced)
     starts = set(rows)
-    for addr in range(GAME_TEXT[0] + 32, GAME_TEXT[1], 32):
-        if addr not in starts and hw(addr - 2) in (0x0009, 0x0000) and hw(addr) in PUSHES:
-            starts.add(addr)
+    while True:
+        more = set(hidden_starts(rom, sorted(starts))) - starts
+        if not more:
+            break
+        starts |= more
     funcs = sorted(starts)
     extra = len(funcs) - len(rows)
 
@@ -148,7 +250,7 @@ def main():
 
     files = list(dict.fromkeys(p for _, p, *_ in out))
     named = sum(1 for o in out if not o[2].startswith("func_"))
-    print(f"{len(funcs)} functions ({extra} found by prologue scan), {len(files)} files "
+    print(f"{len(funcs)} functions ({extra} found by following the code), {len(files)} files "
           f"({sum(1 for p in files if p.startswith('dc/'))} DC-only), {named} named from PSX -> {a.out}")
 
 

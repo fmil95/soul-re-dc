@@ -2,6 +2,7 @@
 #include "Game/GAMEPAD.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Commands);
+INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", func_8C087900);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_DualShockEnabled);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_DisableDualShock);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_EnableDualShock);
@@ -9,7 +10,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_HandleDualShock);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Shock);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Shock0);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Shock1);
-INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Detect);
+
+void GAMEPAD_Detect(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", PSXPAD_TranslateData);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMEPAD", GAMEPAD_RemapAnalogueButtons);

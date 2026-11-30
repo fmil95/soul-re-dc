@@ -21,22 +21,44 @@ INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleCameraShake);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleCallSignal);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleStopPlayerControl);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleStartPlayerControl);
+INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4400);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4480);
-INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A44E0);
-INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4500);
+INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A44A0);
+
+int func_8C0A44E0(void)
+{
+    return 1;
+}
+
+int func_8C0A4500(void)
+{
+    return 1;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4520);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4560);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A45A0);
+INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", func_8C0A4720);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_RelocateCameraSpline);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleCameraSpline);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleScreenWipe);
-INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleBlendStart);
+
+int SIGNAL_HandleBlendStart(void)
+{
+    return 1;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleScreenWipeColor);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleSetSlideAngle);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleResetSlideAngle);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleSetCameraTilt);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleSetCameraDistance);
-INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_HandleEnd);
+
+int SIGNAL_HandleEnd(void)
+{
+    return 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", COLLIDE_HandleSignal);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_IsThisStreamAWarpGate);
 INCLUDE_ASM("asm/nonmatchings/Game/SIGNAL", SIGNAL_IsStreamSignal);

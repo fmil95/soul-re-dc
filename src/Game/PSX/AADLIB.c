@@ -10,6 +10,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadStartMasterVolumeFade);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadSetSfxMasterVolume);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadSetMusicMasterVolume);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B4EC0);
+INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B4EE0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B4F20);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadShutdown);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadSlotUpdateWrapper);
@@ -32,9 +33,21 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", aadProcessLoadQueue);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B62A0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6300);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6320);
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6440);
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6460);
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6480);
+
+int func_8C0B6440(void)
+{
+    return 0;
+}
+
+int func_8C0B6460(void)
+{
+    return 0;
+}
+
+void func_8C0B6480(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B64A0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B64E0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B66E0);
@@ -43,7 +56,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6840);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B69A0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B69E0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6A80);
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6AC0);
+
+int func_8C0B6AC0(void)
+{
+    return 3;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6AE0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6B20);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B6B40);
@@ -65,6 +83,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7100);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7140);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7180);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7260);
+INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B72A0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B72E0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7300);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/AADLIB", func_8C0B7320);

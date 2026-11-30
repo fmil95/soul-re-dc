@@ -11,8 +11,8 @@ Matching decompilation of **Legacy of Kain: Soul Reaver** for the Sega Dreamcast
 
 The game code builds from C in Ship-of-Theseus style:
 
-- 116 source files (83 carried over from PSX, 33 DC-only) with 3474 functions. Every function not yet
-  decompiled is pulled in with `INCLUDE_ASM`.
+- 116 source files (83 carried over from PSX, 33 DC-only) with 3612 functions. Every function not yet
+  decompiled is pulled in with `INCLUDE_ASM`; 230 trivial ones (empty, or `return N`) are generated as C.
 - The output is byte-identical.
 - 2 functions are decompiled (`CAMERA_Lock`, `CAMERA_Unlock`).
 
@@ -21,7 +21,15 @@ The game code builds from C in Ship-of-Theseus style:
 1. Pick a function in `src/<file>.c`. Its asm is in `asm/nonmatchings/<file>/<name>.s`, and the PSX C is in
    soul-re under the same file name.
 2. Replace its `INCLUDE_ASM(...)` line with the C definition.
-3. Run `make`. It must still print `OK`; `tools/compare.py` reports the first differing address otherwise.
+3. Compare it with asm-differ: `tools/asmdiff.sh <name>` (add `-w` to rediff on every save). One-time setup:
+   `bash tools/setup_asmdiff.sh`, which installs asm-differ, its Python dependencies and a modern SH-4 objdump
+   under `~/.local/share/soul-re-dc` without root. The target is `expected/build/src/<file>.o`, which
+   `make expected` assembles from the original asm of every function in the file, so it is the real target
+   whatever the C currently contains.
+4. Run `make`. It must still print `OK`; `tools/compare.py` reports the first differing address otherwise.
+
+Empty functions and functions that only return a small constant are written as C, not `INCLUDE_ASM`, since
+GCC reproduces them exactly (`tools/gen_c.py`).
 
 Things to know:
 
@@ -51,8 +59,15 @@ Things to know:
     with the PSX-derived order.
   - **Function names:** PSX names come from `config/psx_match.csv`. Unmatched functions are `func_<ADDR>`, and
     DC-only files are `src/dc/unk_<ADDR>.c`. The PSX monster overlays become `src/Game/MONSTER/<NAME>.c`.
+  - **Unreferenced functions:** dead code the source still has (never called, never pointed to) is found by
+    following the code: after a function's last `rts`, its literal pool and its padding, a 32-byte aligned
+    instruction that no branch or jump table reaches starts a new function. `gen_functions.py --add-missing`
+    adds them to an existing `functions.csv` (138 were missing, among them the `return 0` stub at `8C09F680`
+    that had been folded into `PLAYER_ReSetLookAround`).
 - `tools/gen_c.py` (`make gen-c`) creates any missing `src/**/*.c`, each including its own header, and
-  creates missing headers. It never overwrites existing files.
+  creates missing headers. It never overwrites existing files unless asked: `make update-c` inserts functions
+  an existing file lacks (in link order) and replaces the `INCLUDE_ASM` of trivial functions with their C
+  (`{ }` or `{ return N; }`, using the header's prototype when there is one).
 - The build compiles through the `gcc` driver (`gcc -S`, then `as`) rather than calling `cpp`/`cc1` directly.
   That way the predefines (`__GNUC__`, …) and the compiler's system headers match the original build.
 - `tools/gen_asm.py` runs from `make split` and writes one `.s` per function:
@@ -69,8 +84,15 @@ Things to know:
 - **Compiler source:** the SYSDEV sources were only ever available on request from Sega DTS. So we run the
   original binaries under Wine rather than rebuilding the compiler.
 - **SDK libraries:** these are the exact builds shipped in the KATANA SDK (Shinobi 1.43, Kamui2 16.3.2.4,
-  Sofdec 2.19, ADXF 5.53, …). `tools/libmatch.py` locates their objects in the binary. They don't need
-  decompiling and can eventually be linked straight from `KATANA/Lib/Gnu/*.a`.
+  Sofdec 2.19, ADXF 5.53, …), except audio64's `ac`/`acsystem`, which differ. They don't need decompiling
+  and can eventually be linked straight from `KATANA/Lib/Gnu/*.a`. `make sdk` re-derives:
+  - `config/lib_objects.txt` (`tools/libplace.py`): which object is where, 522 objects placed.
+  - the per-library segments in `config/1st_read.toml` (`tools/gen_sdk_segments.py`): link order
+    interleaves libraries inside each section, so each run of one library is its own segment, tagged
+    `vendor` (`cri`: Sofdec, ADX, MW; `katana`: Shinobi, Kamui2, sound driver, Audio64, SHC runtime,
+    startup; `gnu`: crt0, libc, libgcc) and `library`.
+  - `config/sdk_symbols.csv` (`tools/gen_sdk_symbols.py`): every function and variable of those objects by
+    name (3203 symbols, 2694 functions). Game asm refers to them by name, and the linker script defines them.
 
 ### Memory map (`1ST_READ.BIN` is loaded at `0x8C010000`)
 
@@ -158,9 +180,12 @@ tools/extract_gdi.py   GD-ROM (.gdi) file extractor
 tools/split.py         config -> build/bin/*.o blobs + build/1st_read.ld
 tools/libmatch.py      locate SDK library objects in the binary (relocation-masked byte match)
 tools/elfobj.py        tiny ELF/ar reader used by libmatch
-tools/libplace.py      place SDK library objects at their addresses -> config/lib_objects.txt (not used by the build yet)
-tools/sh4.py           standalone SH-4 decoder (every opcode round-trips through the SDK as)
-tools/get_objdiff.sh   install a pinned objdiff-cli
+tools/libplace.py      place SDK library objects at their addresses -> config/lib_objects.txt
+tools/gen_sdk_segments.py  per-library SDK segments in config/1st_read.toml (vendor/library tags)
+tools/gen_sdk_symbols.py   SDK symbol names -> config/sdk_symbols.csv
+tools/sh4.py           SH-4 decoder (every opcode round-trips through the SDK as), used by gen_functions
+tools/setup_asmdiff.sh install asm-differ + SH-4 objdump; tools/asmdiff.sh <function> runs it (diff_settings.py)
+tools/get_objdiff.sh   install a pinned objdiff-cli (objdiff's SH-4 support is experimental)
 tools/compare.py       SHA-1 check + per-segment diff report
 tools/psx_match.py     match DC functions to the PSX decomp (soul-re), derive file splits
 tools/gen_functions.py config/psx_match.csv -> config/functions.csv (file splits + names)
@@ -169,6 +194,7 @@ tools/gen_asm.py       asm/nonmatchings/**/*.s (run by split.py)
 tools/dctool.sh        run SDK tools under Wine
 config/functions.csv   function table: address, file, name (hand-editable)
 config/lib_objects.txt which SDK library section is linked where, and the externs the libraries use
+config/sdk_symbols.csv SDK functions and variables: address, name, size, vendor, library, object
 src/                   game C sources (INCLUDE_ASM + decompiled functions)
 include/               headers imported from soul-re (Game/**, Libs/SDK.h) + DC common.h, include_asm.h
 tools/import_psx_headers.py  copy soul-re headers into include/ (overlays mapped to DC paths)
@@ -178,5 +204,5 @@ asm/nonmatchings/      generated, not committed
 ## Next steps
 
 1. Split `.rodata`/`.data` per file, so functions with string literals and static data can match.
-2. Set up objdiff for per-function diffing, and a progress report.
-3. Replace the `sdk_shc` and `lib_text` blobs with the real SDK library objects.
+2. A progress report.
+3. Link the real SDK library objects in place of the per-library blobs (config/lib_objects.txt has the layout).

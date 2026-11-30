@@ -1,7 +1,10 @@
 /* DC 8C0E1BC0, 36 functions. PSX: src/Overlays/mcardx/mcardx.c */
 #include "Game/MCARD/MCARDX.h"
 
-INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1BC0);
+void func_8C0E1BC0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1BE0);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1C20);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1C60);
@@ -16,6 +19,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1E40);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1EA0);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E1F60);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E2060);
+INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E2120);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E2140);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E2180);
 INCLUDE_ASM("asm/nonmatchings/Game/MCARD/MCARDX", func_8C0E21C0);

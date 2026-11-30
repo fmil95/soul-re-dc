@@ -39,7 +39,34 @@ void PLAYER_SetLookAround(Instance *instance)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/PLAYER", PLAYER_ReSetLookAround);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAYER", func_8C09F6A0);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAYER", func_8C09F6C0);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAYER", func_8C09F6E0);
+void PLAYER_ReSetLookAround(Instance *instance)
+{
+    if (INSTANCE_Query(instance, queryWhatAmI) & 0x1)
+    {
+        RAZIEL_ResetLookAround(instance);
+    }
+    else
+    {
+        MONAPI_ResetLookAround(instance);
+    }
+}
+
+int func_8C09F680()
+{
+    return 0;
+}
+
+int func_8C09F6A0()
+{
+    return 0;
+}
+
+int func_8C09F6C0()
+{
+    return 0;
+}
+
+void func_8C09F6E0()
+{
+
+}

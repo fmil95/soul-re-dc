@@ -31,13 +31,18 @@ INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", StreamIntroInstancesForUnit);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", StreamRenderLevel);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_FlipScreenAndDraw);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_AddClearPrim);
-INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_SwitchTheDrawBuffer);
+
+void GAMELOOP_SwitchTheDrawBuffer(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_SetupRenderFunction);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_GetMainRenderUnit);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_DisplayFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_DrawSavedOT);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", ResetPrimPool);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", func_8C086460);
+INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", func_8C0864E0);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", SaveOT);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", ResetDrawPage);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", func_8C086680);
@@ -48,6 +53,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_Process);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_ModeStartRunning);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_ModeStartPause);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", func_8C0871E0);
+
+void func_8C087200(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_ChangeMode);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", GAMELOOP_RequestLevelChange);
 INCLUDE_ASM("asm/nonmatchings/Game/GAMELOOP", PSX_GameLoop);

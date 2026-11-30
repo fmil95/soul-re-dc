@@ -6,7 +6,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_AbortAreaLoad);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", FindObjectName);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", FindObjectInTracker);
-INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0AB540);
+
+void func_8C0AB540(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", FindStreamUnitFromLevel);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0AB5C0);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0AB660);
@@ -18,6 +22,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_DumpSomeMonsters);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_NoMonsters);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_YesMonsters);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_IsMonster);
+INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0ABA00);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_TryAndDumpANonResidentObject);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", InsertGlobalObject);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0ABD00);
@@ -47,12 +52,20 @@ INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_DoObjectLoadAndDump);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_FinishLoad);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_LoadLevelReturn);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_StreamLoadLevelReturn);
-INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0ACF00);
+
+void func_8C0ACF00(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_UpdateLevelPointer);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_WhichUnitPointerIsIn);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_UpdateObjectPointer);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0AD360);
-INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0AD3A0);
+
+void func_8C0AD3A0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_MoveIntoNewStreamUnit);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_LoadLevel);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", RemoveIntroducedLights);
@@ -118,7 +131,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_UpdateTrackingPoint);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_ToggleMorph);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_DoStep);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_SetFog);
-INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_UpdateTextures);
+
+void MORPH_UpdateTextures(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", MORPH_Continue);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", STREAM_MORPH_Relocate);
 INCLUDE_ASM("asm/nonmatchings/Game/STREAM", func_8C0B0CE0);

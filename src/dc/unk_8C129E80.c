@@ -15,3 +15,4 @@ INCLUDE_ASM("asm/nonmatchings/dc/unk_8C129E80", func_8C12A440);
 INCLUDE_ASM("asm/nonmatchings/dc/unk_8C129E80", func_8C12A540);
 INCLUDE_ASM("asm/nonmatchings/dc/unk_8C129E80", func_8C12A640);
 INCLUDE_ASM("asm/nonmatchings/dc/unk_8C129E80", func_8C12A980);
+INCLUDE_ASM("asm/nonmatchings/dc/unk_8C129E80", func_8C12A9C0);

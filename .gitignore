@@ -6,6 +6,7 @@ track*.raw
 rom/
 # Generated
 build/
+expected/
 asm/
 __pycache__/
 *.pyc

@@ -15,16 +15,29 @@ INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_StopInstanceSound);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_IsInstanceSoundLoaded);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetInstanceSoundPitch);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetInstanceSoundVolume);
-INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A5EA0);
+
+void func_8C0A5EA0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", processOneShotSound);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_Play3dSound);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_Update3dSound);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6680);
-INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A66E0);
+
+void func_8C0A66E0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_Free);
-INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6820);
+
+void func_8C0A6820(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetMusicVariable);
+INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6860);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetMusicVolume);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetSfxVolume);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SetVoiceVolume);
@@ -37,10 +50,19 @@ INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_ResetAllSound);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_MusicOff);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_MusicOn);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SfxOff);
-INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SOUND_SfxOn);
+
+void SOUND_SfxOn(void)
+{
+}
+
+INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6BC0);
+INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6BE0);
+
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndIsPlaying);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndIsPlayingOrRequested);
+INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6C40);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndTypeIsPlayingOrRequested);
+INCLUDE_ASM("asm/nonmatchings/Game/SOUND", func_8C0A6C80);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndPlay);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndEndLoop);
 INCLUDE_ASM("asm/nonmatchings/Game/SOUND", SndPlayVolPan);

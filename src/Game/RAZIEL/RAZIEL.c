@@ -46,7 +46,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", SteerDisableAutoFace);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", SteerSwitchMode);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razInitWallCrawlSteering);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razDeinitWallCrawlSteering);
-INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", DebugProcess);
+
+void DebugProcess(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", SetEngagedInstance);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", UpdateEngagementList);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", UpdateAutoFaceAngle);
@@ -103,8 +107,15 @@ INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razResetPauseTranslation);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razSelectMotionAnim);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razApplyMotion);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razResetMotion);
-INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D2280);
-INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D22A0);
+
+void func_8C0D2280(void)
+{
+}
+
+void func_8C0D22A0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razSetDampingPhysics);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razEnterWater);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razSetSwimVelocity);
@@ -118,6 +129,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razProcessSAnim);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razSwitchStringAnimation);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", CheckStringAnimation);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D2BE0);
+INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D2C80);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razLaunchBubbles);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razSetCowlNoDraw);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razAttachControllers);
@@ -134,7 +146,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", RAZIEL_StartNewGame);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razInBaseArea);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", razPrepGlyph);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", InitStates);
-INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D37C0);
+
+void func_8C0D37C0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", StateInitIdle);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0D3B60);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", StateHandlerIdle);
@@ -167,6 +183,8 @@ INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", DefaultStateHandler);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", RazielAnimCallback);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", RazielAnimCallbackDuringPause);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0DCC80);
+INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0DCD40);
+INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", func_8C0DCD60);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", RazielQuery);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", RazielPost);
 INCLUDE_ASM("asm/nonmatchings/Game/RAZIEL/RAZIEL", SetStates);

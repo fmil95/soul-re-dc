@@ -1,7 +1,10 @@
 /* DC 8C1168C0, 9 functions. PSX: src/Game/PSX/PSX_G2/MAINVM.c */
 #include "Game/PSX/PSX_G2/MAINVM.h"
 
-INCLUDE_ASM("asm/nonmatchings/Game/PSX/PSX_G2/MAINVM", func_8C1168C0);
+void func_8C1168C0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/PSX_G2/MAINVM", func_8C1168E0);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/PSX_G2/MAINVM", func_8C116940);
 INCLUDE_ASM("asm/nonmatchings/Game/PSX/PSX_G2/MAINVM", func_8C1169A0);

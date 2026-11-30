@@ -25,6 +25,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_ElevationFromPosToPos);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_RotationFromPosToPos);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_veclen2);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_RotateAxisToVector);
+INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", func_8C0906C0);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_ConeDetect);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", func_8C090820);
 INCLUDE_ASM("asm/nonmatchings/Game/MATH3D", MATH3D_CrossProduct);

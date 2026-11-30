@@ -21,4 +21,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_IdleEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Idle);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_ReanimateEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Reanimate);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", func_8C10FA40);
+
+void func_8C10FA40(void)
+{
+}

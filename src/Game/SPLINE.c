@@ -9,6 +9,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineGetFrameNumber);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineSetDef2FrameNumber);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineIsWhere);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineMultiIsWhere);
+INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", func_8C0A8020);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineGetFirstRot);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineGetFirstPoint);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", func_8C0A80E0);

@@ -2,7 +2,11 @@
 #include "Game/GLYPH.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphInit);
-INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphCollide);
+
+void GlyphCollide(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphQuery);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphPost);

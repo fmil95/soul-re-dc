@@ -2,12 +2,14 @@
 #include "Game/SAVEINFO.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A0640);
+INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A0660);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A0680);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_ClearMemory);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_GetSavedBlock);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_PurgeAMemoryBlock);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_SaveableInstance);
+INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A0A00);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_UpdateSavedIntro);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_UpdateSavedIntroWithIntro);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_GetSavedEvent);
@@ -37,8 +39,15 @@ INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_RestoreGlobalSaveTracker);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_SaveEverythingInMemory);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_SaveGame);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", SAVE_RestoreGame);
-INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A1C40);
-INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A1C60);
+
+void func_8C0A1C40(void)
+{
+}
+
+void func_8C0A1C60(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A1C80);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A1CE0);
 INCLUDE_ASM("asm/nonmatchings/Game/SAVEINFO", func_8C0A1D00);

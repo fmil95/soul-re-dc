@@ -27,6 +27,7 @@ void menu_set(menu_t *menu, menu_fn_t *fn)
 
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", menu_push);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", menu_pop);
+INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", func_8C0E1200);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", menu_item_flags);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", menu_item);
 INCLUDE_ASM("asm/nonmatchings/Game/MENU/MENU", menu_build);

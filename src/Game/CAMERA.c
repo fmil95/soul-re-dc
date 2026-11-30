@@ -89,6 +89,8 @@ INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", CAMERA_SplineProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C0613C0);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061480);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061740);
+INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061820);
+INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061840);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061860);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061880);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061940);
@@ -98,7 +100,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061A20);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C061F00);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C062020);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C0620E0);
-INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C062160);
+
+void func_8C062160(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C062180);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C062240);
 INCLUDE_ASM("asm/nonmatchings/Game/CAMERA", func_8C062320);

@@ -5,12 +5,17 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA40);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA80);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AB20);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08ABA0);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08ABE0);
+
+void func_8C08ABE0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AC00);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AE00);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AEA0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AF00);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AFE0);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B020);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B040);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B220);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B2C0);
@@ -34,20 +39,27 @@ void INSTANCE_BuildStaticShadow(Instance *instance)
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_DefaultInit);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_PlainDeath);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_KillInstance);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CAC0);
+
+void func_8C08CAC0(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Query);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Post);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Broadcast);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_InPlane);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CC60);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithID);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CCE0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithName);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CE80);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindIntro);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Find);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_IntroduceSavedInstance);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_IntroduceSavedInstanceWithIntro);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08D820);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08D840);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08D860);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_SpatialRelationships);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_SetStatsData);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_LinkToParent);

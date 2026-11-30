@@ -34,46 +34,381 @@ katana = "KATANA"   # SDK location, used to name SDK library functions reference
 
 # ---- SHC-compiled SDK libraries (Shinobi, Kamui2, CRI, MW) -------------------------------------------------
 # Library-handle tables: strt1 header + entries, then strt1's end marker.
+# >>> gen_sdk_segments name='shc_dsglh' start=0x8c010000 kind='bin' section='DSGLH'
+# 8C010000-8C010040 startup (1 object: strt1)
 [[segment]]
-name    = "shc_dsglh"
+name    = "dsglh_katana_startup"
 start   = 0x8C010000
 kind    = "bin"
 section = "DSGLH"
+vendor  = "katana"
+library = "startup"
 
+# 8C010040-8C010080 shinobi (2 objects: gdfs_ .. ov_main_)
 [[segment]]
-name    = "shc_dsgle"
+name    = "dsglh_katana_shinobi"
+start   = 0x8C010040
+kind    = "bin"
+section = "DSGLH"
+vendor  = "katana"
+library = "shinobi"
+# <<< gen_sdk_segments
+
+# >>> gen_sdk_segments name='shc_dsgle' start=0x8c010080 kind='bin' section='DSGLE'
+# 8C010080-8C0100A0 startup (1 object: strt1)
+[[segment]]
+name    = "dsgle_katana_startup"
 start   = 0x8C010080
 kind    = "bin"
 section = "DSGLE"
+vendor  = "katana"
+library = "startup"
+# <<< gen_sdk_segments
 
 # SHC code.
+# >>> gen_sdk_segments name='shc_psg' start=0x8c0100a0 kind='bin' section='PSG'
+# 8C0100A0-8C01067C mw (2 objects: mwply .. mwmng)
 [[segment]]
-name    = "shc_psg"
+name    = "psg_cri_mw_8C0100A0"
 start   = 0x8C0100A0
 kind    = "bin"
 section = "PSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C01067C-8C01481C sound (83 objects: sd_drv_init_ .. sd_pstm_get_cur_adr_)
+[[segment]]
+name    = "psg_katana_sound_8C01067C"
+start   = 0x8C01067C
+kind    = "bin"
+section = "PSG"
+vendor  = "katana"
+library = "sound"
+
+# 8C01481C-8C016E48 sofdec (3 objects: mwsfdifx .. mwsfdsub)
+[[segment]]
+name    = "psg_cri_sofdec_8C01481C"
+start   = 0x8C01481C
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C016E48-8C0195DC mw (4 objects: mw_rna .. mw_sdsb)
+[[segment]]
+name    = "psg_cri_mw_8C016E48"
+start   = 0x8C016E48
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C0195DC-8C02073C sofdec (18 objects: sfd_adxt .. sfd_vom)
+[[segment]]
+name    = "psg_cri_sofdec_8C0195DC"
+start   = 0x8C0195DC
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C02073C-8C021354 mw (4 objects: sj_mem .. sj_utl)
+[[segment]]
+name    = "psg_cri_mw_8C02073C"
+start   = 0x8C02073C
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C021354-8C02A6CC sofdec (34 objects: yuv_conv .. mwsfdcpy)
+[[segment]]
+name    = "psg_cri_sofdec_8C021354"
+start   = 0x8C021354
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C02A6CC-8C02A72C mw (1 object: mw_sdbuf)
+[[segment]]
+name    = "psg_cri_mw_8C02A6CC"
+start   = 0x8C02A6CC
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C02A72C-8C02E740 sofdec (19 objects: sh_dmul .. adx_fcch)
+[[segment]]
+name    = "psg_cri_sofdec_8C02A72C"
+start   = 0x8C02A72C
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C02E740-8C03FB60 kamui2 (128 objects: km2api_km2base_lib_ .. kmiGetITPCurrent_kmynative_lib_)
+[[segment]]
+name    = "psg_katana_kamui2_8C02E740"
+start   = 0x8C02E740
+kind    = "bin"
+section = "PSG"
+vendor  = "katana"
+library = "kamui2"
+
+# 8C03FB60-8C04FA08 shinobi (44 objects: gdfshn_ .. mpasm_)
+[[segment]]
+name    = "psg_katana_shinobi"
+start   = 0x8C03FB60
+kind    = "bin"
+section = "PSG"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C04FA08-8C052D70 mw (8 objects: gsc_gl .. gsc_fsg)
+[[segment]]
+name    = "psg_cri_mw_8C04FA08"
+start   = 0x8C04FA08
+kind    = "bin"
+section = "PSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C052D70-8C054C00 sound (54 objects: sd_memblk_get_transfer_mode_ .. sd_module_check_port_)
+[[segment]]
+name    = "psg_katana_sound_8C052D70"
+start   = 0x8C052D70
+kind    = "bin"
+section = "PSG"
+vendor  = "katana"
+library = "sound"
+
+# 8C054C00-8C055B00 kamui2 (9 objects: kmLoadYUVTexture_km2tex_lib_ .. kmySetYUVDMA_kmydma_lib_)
+[[segment]]
+name    = "psg_katana_kamui2_8C054C00"
+start   = 0x8C054C00
+kind    = "bin"
+section = "PSG"
+vendor  = "katana"
+library = "kamui2"
+# <<< gen_sdk_segments
 
 # SHC constants. Starts with strt1's section table (__DSGLH_BGN at 8C055B00).
+# >>> gen_sdk_segments name='shc_csg' start=0x8c055b00 kind='bin' section='CSG'
+# 8C055B00-8C055B38 startup (1 object: strt1)
 [[segment]]
-name    = "shc_csg"
+name    = "csg_katana_startup"
 start   = 0x8C055B00
 kind    = "bin"
 section = "CSG"
+vendor  = "katana"
+library = "startup"
+
+# 8C055B38-8C055BA8 mw (2 objects: mwply .. mwmng)
+[[segment]]
+name    = "csg_cri_mw_8C055B38"
+start   = 0x8C055B38
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C055BA8-8C055BD8 sound (1 object: sd_global_variable_)
+[[segment]]
+name    = "csg_katana_sound"
+start   = 0x8C055BA8
+kind    = "bin"
+section = "CSG"
+vendor  = "katana"
+library = "sound"
+
+# 8C055BD8-8C0560E0 sofdec (3 objects: mwsfdifx .. mwsfdsub)
+[[segment]]
+name    = "csg_cri_sofdec_8C055BD8"
+start   = 0x8C055BD8
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C0560E0-8C056864 mw (2 objects: mw_rna .. mw_sdsb)
+[[segment]]
+name    = "csg_cri_mw_8C0560E0"
+start   = 0x8C0560E0
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C056864-8C056BF4 sofdec (10 objects: sfd_adxt .. sfd_vom)
+[[segment]]
+name    = "csg_cri_sofdec_8C056864"
+start   = 0x8C056864
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C056BF4-8C056C50 mw (3 objects: sj_mem .. sj_uni)
+[[segment]]
+name    = "csg_cri_mw_8C056BF4"
+start   = 0x8C056BF4
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C056C50-8C0581D8 sofdec (21 objects: adx_inis .. adx_qtbl)
+[[segment]]
+name    = "csg_cri_sofdec_8C056C50"
+start   = 0x8C056C50
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C0581D8-8C058208 not claimed by any SDK library object
+[[segment]]
+name    = "csg_unknown_8C0581D8"
+start   = 0x8C0581D8
+kind    = "bin"
+section = "CSG"
+vendor  = "unknown"
+
+# 8C058208-8C058524 kamui2 (13 objects: kmGenerateStripHead00_km2vtxprm_lib_ .. kmyObject_kmybase_lib_)
+[[segment]]
+name    = "csg_katana_kamui2_8C058208"
+start   = 0x8C058208
+kind    = "bin"
+section = "CSG"
+vendor  = "katana"
+library = "kamui2"
+
+# 8C058524-8C059340 shinobi (32 objects: gdfsif_ .. fmcrc_)
+[[segment]]
+name    = "csg_katana_shinobi"
+start   = 0x8C058524
+kind    = "bin"
+section = "CSG"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C059340-8C05954C mw (3 objects: gsc_gl .. gsc_fsg)
+[[segment]]
+name    = "csg_cri_mw_8C059340"
+start   = 0x8C059340
+kind    = "bin"
+section = "CSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C05954C-8C0596A0 kamui2 (1 object: kmProcessVertexRenderState_km2vtxprm_lib_)
+[[segment]]
+name    = "csg_katana_kamui2_8C05954C"
+start   = 0x8C05954C
+kind    = "bin"
+section = "CSG"
+vendor  = "katana"
+library = "kamui2"
+# <<< gen_sdk_segments
 
 # SHC initialised data (used in place: __DSG_ROM == __DSG_BGN range 8C0596A0-8C05AB00).
+# >>> gen_sdk_segments name='shc_dsg' start=0x8c0596a0 kind='bin' section='DSG'
+# 8C0596A0-8C0596C0 mw (1 object: mwmng)
 [[segment]]
-name    = "shc_dsg"
+name    = "dsg_cri_mw_8C0596A0"
 start   = 0x8C0596A0
 kind    = "bin"
 section = "DSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C0596C0-8C059704 sound (7 objects: sd_global_variable_ .. sd_memblk_queue_init_)
+[[segment]]
+name    = "dsg_katana_sound"
+start   = 0x8C0596C0
+kind    = "bin"
+section = "DSG"
+vendor  = "katana"
+library = "sound"
+
+# 8C059704-8C0598C8 sofdec (3 objects: mwsfdifx .. mwsfdsub)
+[[segment]]
+name    = "dsg_cri_sofdec_8C059704"
+start   = 0x8C059704
+kind    = "bin"
+section = "DSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C0598C8-8C0599F4 mw (6 objects: mw_rna .. sj_uni)
+[[segment]]
+name    = "dsg_cri_mw_8C0598C8"
+start   = 0x8C0598C8
+kind    = "bin"
+section = "DSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C0599F4-8C05A74C sofdec (13 objects: yuv_conv .. adx_bau)
+[[segment]]
+name    = "dsg_cri_sofdec_8C0599F4"
+start   = 0x8C0599F4
+kind    = "bin"
+section = "DSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C05A74C-8C05A858 kamui2 (4 objects: kmiglobal_km2base_lib_ .. texture_tex_lib_)
+[[segment]]
+name    = "dsg_katana_kamui2"
+start   = 0x8C05A74C
+kind    = "bin"
+section = "DSG"
+vendor  = "katana"
+library = "kamui2"
+
+# 8C05A858-8C05AA30 shinobi (12 objects: gdfsif_ .. vmsio_)
+[[segment]]
+name    = "dsg_katana_shinobi"
+start   = 0x8C05A858
+kind    = "bin"
+section = "DSG"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C05AA30-8C05AB00 mw (5 objects: gsc_gl .. gsc_fsg)
+[[segment]]
+name    = "dsg_cri_mw_8C05AA30"
+start   = 0x8C05AA30
+kind    = "bin"
+section = "DSG"
+vendor  = "cri"
+library = "mw"
+# <<< gen_sdk_segments
 
 # ---- .text --------------------------------------------------------------------------------------------------
 # Startup: strt1 `start` (entry point, sets r15 = _stack), then strt2 (8C05AB44).
+# >>> gen_sdk_segments name='text_startup' start=0x8c05ab00 kind='bin' section='.text'
+# 8C05AB00-8C05AB38 crt0 (1 object: crt0)
 [[segment]]
-name    = "text_startup"
+name    = "text_gnu_crt0"
 start   = 0x8C05AB00
 kind    = "bin"
 section = ".text"
+vendor  = "gnu"
+library = "crt0"
+
+# 8C05AB38-8C05AC20 startup (2 objects: strt1 .. strt2)
+[[segment]]
+name    = "text_katana_startup"
+start   = 0x8C05AB38
+kind    = "bin"
+section = ".text"
+vendor  = "katana"
+library = "startup"
+# <<< gen_sdk_segments
 
 # Game code, GCC 2.9-SYSDEV -ml -m4-single-only -O2 -fno-delayed-branch.
 # One object per source file, in link order, as listed in config/functions.csv (src/<file>.c with
@@ -85,62 +420,230 @@ kind      = "functions"
 functions = "config/functions.csv"
 
 # GCC-built libraries: audio64, sh4nlfzz, profiler (GNU parts), libc, libm, libgcc. _etext = 8C131AEC.
+# >>> gen_sdk_segments name='lib_text' start=0x8c12a9e0 kind='bin' section='.text'
+# 8C12A9E0-8C12B8E4 audio64 (4 objects: acdma .. acint)
 [[segment]]
-name    = "lib_text"
+name    = "text_katana_audio64_8C12A9E0"
 start   = 0x8C12A9E0
 kind    = "bin"
 section = ".text"
+vendor  = "katana"
+library = "audio64"
+
+# 8C12B8E4-8C12DA40 audio64 (bytes differ from the SDK's audio64; attributed by the symbols referenced here: _acSystemGetCommandFlag, _acSystemResetArmInterrupt)
+[[segment]]
+name    = "text_katana_audio64_8C12B8E4"
+start   = 0x8C12B8E4
+kind    = "bin"
+section = ".text"
+vendor  = "katana"
+library = "audio64"
+
+# 8C12DA40-8C12EC7C shinobi (24 objects: sg_syBrd .. sy_g2_fifo_is_empty_)
+[[segment]]
+name    = "text_katana_shinobi"
+start   = 0x8C12DA40
+kind    = "bin"
+section = ".text"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C12EC7C-8C130660 shc_runtime (53 objects: abs .. _a_atans)
+[[segment]]
+name    = "text_katana_shc_runtime"
+start   = 0x8C12EC7C
+kind    = "bin"
+section = ".text"
+vendor  = "katana"
+library = "shc_runtime"
+
+# 8C130660-8C130820 libgcc (5 objects: __main .. _udivsi3_i4)
+[[segment]]
+name    = "text_gnu_libgcc"
+start   = 0x8C130660
+kind    = "bin"
+section = ".text"
+vendor  = "gnu"
+library = "libgcc"
+
+# 8C130820-8C131AEC libc (11 objects: atexit .. freer)
+[[segment]]
+name    = "text_gnu_libc"
+start   = 0x8C130820
+kind    = "bin"
+section = ".text"
+vendor  = "gnu"
+library = "libc"
+# <<< gen_sdk_segments
 
 # ---- Sofdec orphan sections (not in the linker script; ld put them after .text in this order) ----------------
+# >>> gen_sdk_segments name='sofdec_psgsfd02' start=0x8c131aec kind='bin' section='PSGSFD02'
+# 8C131AEC-8C137AEC sofdec (1 object: mpvadec)
 [[segment]]
-name    = "sofdec_psgsfd02"
+name    = "psgsfd02_cri_sofdec"
 start   = 0x8C131AEC
 kind    = "bin"
 section = "PSGSFD02"
+vendor  = "cri"
+library = "sofdec"
+# <<< gen_sdk_segments
 
 # 0x612 bytes of zeros (mpvasec) + 2 bytes of alignment for PSGSFD00.
 [[segment]]
-name    = "sofdec_psgsfd01"
+name    = "psgsfd01_cri_sofdec"
 start   = 0x8C137AEC
 kind    = "bin"
 section = "PSGSFD01"
+vendor  = "cri"
+library = "sofdec"
 
+# >>> gen_sdk_segments name='sofdec_psgsfd00' start=0x8c138100 kind='bin' section='PSGSFD00'
+# 8C138100-8C139AF0 sofdec (11 objects: mpv_cdec .. dctafz)
 [[segment]]
-name    = "sofdec_psgsfd00"
+name    = "psgsfd00_cri_sofdec"
 start   = 0x8C138100
 kind    = "bin"
 section = "PSGSFD00"
+vendor  = "cri"
+library = "sofdec"
+# <<< gen_sdk_segments
 
 # ---- .rodata ------------------------------------------------------------------------------------------------
-# strt2 (0x2E bytes: __D_ROM/__B_BGN tables, build string), then game .rodata.
+# strt1 (0x28 bytes: __D_ROM/__B_BGN tables) and strt2 (0x2E bytes, its build string), then game .rodata.
+# >>> gen_sdk_segments name='rodata' start=0x8c139af0 kind='bin' section='.rodata' game=true
+# 8C139AF0-8C139B46 startup (2 objects: strt1 .. strt2)
 [[segment]]
-name    = "rodata"
+name    = "rodata_katana_startup"
 start   = 0x8C139AF0
 kind    = "bin"
 section = ".rodata"
+vendor  = "katana"
+library = "startup"
+
+# 8C139B46-8C13C328 game
+[[segment]]
+name    = "rodata"
+start   = 0x8C139B46
+kind    = "bin"
+section = ".rodata"
+game    = true
+# <<< gen_sdk_segments
 
 # Library .rodata (audio64 acdma first, libc syscalls last; ends 8C13E352), then the zero gap left by
 # ALIGN(128) + (. & 127) and .data's 32-byte alignment.
+# >>> gen_sdk_segments name='lib_rodata' start=0x8c13c328 kind='bin' section='.rodata'
+# 8C13C328-8C13E00C audio64 (5 objects: acdma .. acsystem)
 [[segment]]
-name    = "lib_rodata"
+name    = "rodata_katana_audio64"
 start   = 0x8C13C328
 kind    = "bin"
 section = ".rodata"
+vendor  = "katana"
+library = "audio64"
+
+# 8C13E00C-8C13E100 shinobi (3 objects: sg_syCbl .. sy_g2_variable_)
+[[segment]]
+name    = "rodata_katana_shinobi"
+start   = 0x8C13E00C
+kind    = "bin"
+section = ".rodata"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C13E100-8C13E334 shc_runtime (9 objects: _ctype .. _a_atans)
+[[segment]]
+name    = "rodata_katana_shc_runtime"
+start   = 0x8C13E100
+kind    = "bin"
+section = ".rodata"
+vendor  = "katana"
+library = "shc_runtime"
+
+# 8C13E334-8C13E352 libc (2 objects: impure .. syscalls)
+[[segment]]
+name    = "rodata_gnu_libc"
+start   = 0x8C13E334
+kind    = "bin"
+section = ".rodata"
+vendor  = "gnu"
+library = "libc"
+
+# 8C13E352-8C13E3E0 (zeros (alignment))
+[[segment]]
+name    = "rodata_padding_8C13E352"
+start   = 0x8C13E352
+kind    = "bin"
+section = ".rodata"
+# <<< gen_sdk_segments
 
 # ---- .data --------------------------------------------------------------------------------------------------
 # strt2 .data (4 bytes, a pointer to its build string), then game .data.
+# >>> gen_sdk_segments name='data' start=0x8c13e3e0 kind='bin' section='.data' game=true
+# 8C13E3E0-8C13E3E4 startup (1 object: strt2)
 [[segment]]
-name    = "data"
+name    = "data_katana_startup"
 start   = 0x8C13E3E0
 kind    = "bin"
 section = ".data"
+vendor  = "katana"
+library = "startup"
+
+# 8C13E3E4-8C14F940 game
+[[segment]]
+name    = "data"
+start   = 0x8C13E3E4
+kind    = "bin"
+section = ".data"
+game    = true
+# <<< gen_sdk_segments
 
 # Library .data (audio64 acdma first, libc mallocr last). .data ends at 8C150100 = __ctors = __dtors = _edata.
+# >>> gen_sdk_segments name='lib_data' start=0x8c14f940 kind='bin' section='.data'
+# 8C14F940-8C14F974 audio64 (3 objects: acdma .. acint)
 [[segment]]
-name    = "lib_data"
+name    = "data_katana_audio64_8C14F940"
 start   = 0x8C14F940
 kind    = "bin"
 section = ".data"
+vendor  = "katana"
+library = "audio64"
+
+# 8C14F974-8C14F9A0 audio64 (bytes differ from the SDK's audio64; attributed by the symbols referenced here: _gAcCommandCounter, _gAcSystemFlag)
+[[segment]]
+name    = "data_katana_audio64_8C14F974"
+start   = 0x8C14F974
+kind    = "bin"
+section = ".data"
+vendor  = "katana"
+library = "audio64"
+
+# 8C14F9A0-8C14F9AC shinobi (3 objects: sy_g2_dma_end_interrupt_handler_ .. sy_g2_dma_set_protect_)
+[[segment]]
+name    = "data_katana_shinobi"
+start   = 0x8C14F9A0
+kind    = "bin"
+section = ".data"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C14F9AC-8C14F9C8 shc_runtime (1 object: _rnext)
+[[segment]]
+name    = "data_katana_shc_runtime"
+start   = 0x8C14F9AC
+kind    = "bin"
+section = ".data"
+vendor  = "katana"
+library = "shc_runtime"
+
+# 8C14F9C8-8C150100 libc (3 objects: impure .. mallocr)
+[[segment]]
+name    = "data_gnu_libc"
+start   = 0x8C14F9C8
+kind    = "bin"
+section = ".data"
+vendor  = "gnu"
+library = "libc"
+# <<< gen_sdk_segments
 
 # ---- uninitialised ------------------------------------------------------------------------------------------
 # Game .bss (static variables), __bss_start = 8C150100.
@@ -149,13 +652,55 @@ name    = "bss"
 start   = 0x8C150100
 kind    = "bss"
 section = ".bss"
+game    = true
 
 # Library .bss (audio64 acerror first, libc syscalls last).
+# >>> gen_sdk_segments name='lib_bss' start=0x8c1c9b60 kind='bss' section='.bss'
+# 8C1C9B60-8C1C9C64 audio64 (1 object: acerror)
 [[segment]]
-name    = "lib_bss"
+name    = "bss_katana_audio64_8C1C9B60"
 start   = 0x8C1C9B60
 kind    = "bss"
 section = ".bss"
+vendor  = "katana"
+library = "audio64"
+
+# 8C1C9C64-8C1C9E00 audio64 (bytes differ from the SDK's audio64; attributed by the symbols referenced here: _gAcSystem)
+[[segment]]
+name    = "bss_katana_audio64_8C1C9C64"
+start   = 0x8C1C9C64
+kind    = "bss"
+section = ".bss"
+vendor  = "katana"
+library = "audio64"
+
+# 8C1C9E00-8C1C9F50 shinobi (2 objects: sg_syRtc .. sy_g2_variable_)
+[[segment]]
+name    = "bss_katana_shinobi"
+start   = 0x8C1C9E00
+kind    = "bss"
+section = ".bss"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C1C9F50-8C1C9F64 shc_runtime (3 objects: longjmp .. _errno)
+[[segment]]
+name    = "bss_katana_shc_runtime"
+start   = 0x8C1C9F50
+kind    = "bss"
+section = ".bss"
+vendor  = "katana"
+library = "shc_runtime"
+
+# 8C1C9F64-8C1C9F68 libc (1 object: syscalls)
+[[segment]]
+name    = "bss_gnu_libc"
+start   = 0x8C1C9F64
+kind    = "bss"
+section = ".bss"
+vendor  = "gnu"
+library = "libc"
+# <<< gen_sdk_segments
 
 # COMMON: uninitialised non-static globals (GCC emits them as .comm), game and libraries; ld orders them
 # itself, so this is one range. Ends at _end = 8C2BB770.
@@ -166,11 +711,132 @@ kind    = "bss"
 section = "COMMON"
 
 # SHC uninitialised data (__BSG_BGN-__BSG_END = 8C2BB770-8C33BB50).
+# >>> gen_sdk_segments name='shc_bsg' start=0x8c2bb770 kind='bss' section='BSG'
+# 8C2BB770-8C2C3AA8 mw (1 object: mwmng)
 [[segment]]
-name    = "shc_bsg"
+name    = "bsg_cri_mw_8C2BB770"
 start   = 0x8C2BB770
 kind    = "bss"
 section = "BSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C2C3AA8-8C2CF4F0 sound (20 objects: sd_global_variable_ .. sd_pstm_trans_wave_data_)
+[[segment]]
+name    = "bsg_katana_sound_8C2C3AA8"
+start   = 0x8C2C3AA8
+kind    = "bss"
+section = "BSG"
+vendor  = "katana"
+library = "sound"
+
+# 8C2CF4F0-8C2D14F0 not claimed by any SDK library object
+[[segment]]
+name    = "bsg_unknown_8C2CF4F0"
+start   = 0x8C2CF4F0
+kind    = "bss"
+section = "BSG"
+vendor  = "unknown"
+
+# 8C2D14F0-8C2ED880 sofdec (2 objects: mwsfd .. mwsfdsub)
+[[segment]]
+name    = "bsg_cri_sofdec_8C2D14F0"
+start   = 0x8C2D14F0
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C2ED880-8C2EF2F4 mw (3 objects: mw_rna .. mw_sdsb)
+[[segment]]
+name    = "bsg_cri_mw_8C2ED880"
+start   = 0x8C2ED880
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C2EF2F4-8C303848 sofdec (4 objects: sfd_adxt .. sfd_mpv)
+[[segment]]
+name    = "bsg_cri_sofdec_8C2EF2F4"
+start   = 0x8C2EF2F4
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C303848-8C3054C8 mw (3 objects: sj_mem .. sj_uni)
+[[segment]]
+name    = "bsg_cri_mw_8C303848"
+start   = 0x8C303848
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C3054C8-8C309CDC sofdec (10 objects: adx_insh .. mpv_vlc)
+[[segment]]
+name    = "bsg_cri_sofdec_8C3054C8"
+start   = 0x8C3054C8
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C309CDC-8C309D1C mw (1 object: mw_sdbuf)
+[[segment]]
+name    = "bsg_cri_mw_8C309CDC"
+start   = 0x8C309CDC
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C309D1C-8C30FF6C sofdec (7 objects: adx_amp .. dct_fz)
+[[segment]]
+name    = "bsg_cri_sofdec_8C309D1C"
+start   = 0x8C309D1C
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "sofdec"
+
+# 8C30FF6C-8C3133C4 kamui2 (13 objects: kmiAsyncWrite_km2misc_lib_ .. kmypaletteDevice_kmypalette_lib_)
+[[segment]]
+name    = "bsg_katana_kamui2"
+start   = 0x8C30FF6C
+kind    = "bss"
+section = "BSG"
+vendor  = "katana"
+library = "kamui2"
+
+# 8C3133C4-8C338A14 shinobi (19 objects: gdfs_ .. rfiber_)
+[[segment]]
+name    = "bsg_katana_shinobi"
+start   = 0x8C3133C4
+kind    = "bss"
+section = "BSG"
+vendor  = "katana"
+library = "shinobi"
+
+# 8C338A14-8C33BAD8 mw (2 objects: gsc_gl .. mwrv2km2)
+[[segment]]
+name    = "bsg_cri_mw_8C338A14"
+start   = 0x8C338A14
+kind    = "bss"
+section = "BSG"
+vendor  = "cri"
+library = "mw"
+
+# 8C33BAD8-8C33BB50 sound (5 objects: sd_pstm_reset_prm_ .. sd_pstm_stop_)
+[[segment]]
+name    = "bsg_katana_sound_8C33BAD8"
+start   = 0x8C33BAD8
+kind    = "bss"
+section = "BSG"
+vendor  = "katana"
+library = "sound"
+# <<< gen_sdk_segments
 
 # Alignment, empty BSG32 (8C33BB60), and the 128 KB the script reserves for the stack.
 [[segment]]
@@ -180,11 +846,16 @@ kind    = "bss"
 section = ".stack_area"
 
 # .stack at __END_BSG32 + 0x20000 = _stack, the initial r15: 4 bytes (0xDEADDEAD), the last bytes of the file.
+# >>> gen_sdk_segments name='stack' start=0x8c35bb60 kind='bin' section='.stack'
+# 8C35BB60-8C35BB64 crt0 (1 object: crt0)
 [[segment]]
-name    = "stack"
+name    = "stack_gnu_crt0"
 start   = 0x8C35BB60
 kind    = "bin"
 section = ".stack"
+vendor  = "gnu"
+library = "crt0"
+# <<< gen_sdk_segments
 
 # ---- SDK libraries (tools/libplace.py -> output) --------------------------------------------------------------
 # Archives in preference order: when two hold the same object, the first wins. The game links libprofiler (not
@@ -193,6 +864,7 @@ section = ".stack"
 [libraries]
 output = "config/lib_objects.txt"
 archives = [
+  "~/.local/share/soul-re-dc/gnu/sh-elf/lib/ml/m4-single-only/crt0.o",
   "KATANA/Lib/Gnu/strt1.obj",
   "KATANA/Lib/Gnu/strt2.obj",
   "KATANA/Lib/Gnu/systemid.obj",
@@ -231,3 +903,14 @@ archives = [
 ]
 # Never anchor library sections inside the game code.
 exclude = [["0x8C05AC20", "0x8C12A9E0"]]
+# Sections too small or too ambiguous for the search, placed from the startup code's own evidence:
+# strt1's CSG is the section table (__DSGLH_BGN = 8C055B00, referenced by strt2), its .text is `start`
+# (right after newlib's crt0, which the gcc driver links first), its .rodata is first in .rodata
+# (__D_ROM = 8C139AF0); strt2's .data is
+# first in .data and points at strt2's .rodata (8C13E3E0 holds 8C139B18).
+pins = [
+  ["strt1.obj", "CSG",     "0x8C055B00"],
+  ["strt1.obj", ".text",   "0x8C05AB38"],
+  ["strt1.obj", ".rodata", "0x8C139AF0"],
+  ["strt2.obj", ".data",   "0x8C13E3E0"],
+]

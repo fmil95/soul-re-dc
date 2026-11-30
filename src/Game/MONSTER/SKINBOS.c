@@ -30,7 +30,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Hit);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_CombatEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Combat);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_StunnedEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Stunned);
+
+void SKINBOS_Stunned(Instance *instance)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_AttackEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Attack);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_DeadEntry);
@@ -38,4 +42,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Dead);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_FleeEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", SKINBOS_Flee);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", func_8C10D600);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINBOS", func_8C10D660);
+
+void func_8C10D660(void)
+{
+}

@@ -45,6 +45,10 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", RONINBSS_Fall);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", RONINBSS_PursueEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", RONINBSS_Pursue);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", RONINBSS_DoNothingEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", func_8C10AA00);
+
+void func_8C10AA00(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", func_8C10AA20);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/RONINBSS", func_8C10AA60);

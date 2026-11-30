@@ -2,6 +2,7 @@
 #include "Game/REAVER.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/REAVER", func_8C09F700);
+INCLUDE_ASM("asm/nonmatchings/Game/REAVER", func_8C09F780);
 INCLUDE_ASM("asm/nonmatchings/Game/REAVER", SoulReaverInit);
 INCLUDE_ASM("asm/nonmatchings/Game/REAVER", SoulReaverCollide);
 INCLUDE_ASM("asm/nonmatchings/Game/REAVER", SoulReaverProcess);

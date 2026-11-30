@@ -37,6 +37,10 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_Attack);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_HitEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_Hit);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_DoNothingEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_DoNothing);
+
+void WALBOSS_DoNothing(void)
+{
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", WALBOSS_DeadEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/WALBOSS", func_8C113C00);
