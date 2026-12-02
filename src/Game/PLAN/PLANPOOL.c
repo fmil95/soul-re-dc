@@ -1,10 +1,14 @@
-/* DC 8C0ED2C0, 18 functions. PSX: src/Game/PLAN/PLANPOOL.c */
 #include "Game/PLAN/PLANPOOL.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumNodesInPlan);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_CountBitsSetInLong);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumConnectionsExaminedForNode);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumConnectionsForNode);
+
+int PLANPOOL_NumConnectionsForNode(PlanningNode *node)
+{
+    return PLANPOOL_CountBitsSetInLong(node->connections);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", func_8C0ED380);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_GetFirstNodeOfSource);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumberOfNodesOfType);
