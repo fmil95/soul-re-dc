@@ -6,7 +6,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/STATE", DeMessageQueue);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", func_8C0A9440);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", PurgeMessageQueue);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", PeekMessageQueue);
-INCLUDE_ASM("asm/nonmatchings/Game/STATE", EnMessageQueue);
+
+void EnMessageQueue(MessageQueue *In, Message *Element)
+{
+    EnMessageQueueData(In, Element->ID, Element->Data);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", EnMessageQueueData);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", CIRC_Alloc);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", SetCollideInfoData);
