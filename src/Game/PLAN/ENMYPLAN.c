@@ -1,7 +1,15 @@
-/* DC 8C0EE0E0, 14 functions. PSX: src/Game/PLAN/ENMYPLAN.c */
 #include "Game/PLAN/ENMYPLAN.h"
 
-INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_InitEnemyPlanPool);
+void ENMYPLAN_InitEnemyPlanPool(void *enemyPlanPool)
+{
+    int i;
+
+    for (i = 0; i < 10; i++)
+    {
+        ((EnemyPlanSlotData *)enemyPlanPool)[i].slotInUse = 0;
+    }
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_GetNextAvailablePlanningSlot);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_GetInitializedPlanningWorkspaceFinal);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_ReleasePlanningWorkspace);
