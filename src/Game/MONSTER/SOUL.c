@@ -1,5 +1,5 @@
-/* DC 8C10E800, 21 functions. PSX: src/Game/MONSTER/SOUL.c */
 #include "Game/MONSTER/SOUL.h"
+#include "Game/MONSTER/MONSTER.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_QueueHandler);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Physics);
@@ -7,7 +7,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Fade);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_MoveToDest);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_MovePastWall);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Init);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_CleanUp);
+
+void SOUL_CleanUp(Instance *instance)
+{
+    MON_CleanUp(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_BirthEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Birth);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_SoulSuckEntry);
@@ -22,6 +27,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Idle);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_ReanimateEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SOUL", SOUL_Reanimate);
 
-void func_8C10FA40(void)
+void func_8C10FA40()
 {
+
 }
