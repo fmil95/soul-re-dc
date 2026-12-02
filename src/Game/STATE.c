@@ -65,7 +65,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceQueryLastFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceQueryPassedFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationQueryFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceQueryMode);
-INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationQueryMode);
+
+int G2EmulationQueryMode(CharacterState *In, int CurrentSection)
+{
+    return G2EmulationInstanceQueryMode(In->CharacterInstance, CurrentSection);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceSetStartAndEndSegment);
 
 void G2EmulationSetStartAndEndSegment(CharacterState *In, int CurrentSection, short Start, short End)
