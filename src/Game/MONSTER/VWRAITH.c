@@ -13,6 +13,12 @@ void VWRAITH_CombatEntry(Instance *instance)
     MON_CombatEntry(instance);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/VWRAITH", VWRAITH_Combat);
+void VWRAITH_Combat(Instance *instance)
+{
+    MON_Combat(instance);
+
+    VWRAITH_VerticalMove(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/VWRAITH", VWRAITH_EmbraceEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/VWRAITH", VWRAITH_Embrace);
