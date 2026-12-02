@@ -90,4 +90,33 @@ int PHYSOB_CheckSlideNormal(Instance *instance, int x, int y, evPhysicsSlideData
     return PHYSOB_CheckSlide2(instance, x, y, data);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_NormalToAxis);
+void PHYSOB_NormalToAxis(short *x, short *y)
+{
+    int x1 = *x, y1 = *y;
+
+    if (x1 > 1024)
+    {
+        *x = 1;
+    }
+    else if (x1 < -1024)
+    {
+        *x = -1;
+    }
+    else
+    {
+        *x = 0;
+    }
+
+    if (y1 > 1024)
+    {
+        *y = 1;
+    }
+    else if (y1 < -1024)
+    {
+        *y = -1;
+    }
+    else 
+    {
+        *y = 0;
+    }
+}
