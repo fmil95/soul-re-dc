@@ -4,7 +4,11 @@ INCLUDE_ASM("asm/nonmatchings/Game/STATE", func_8C0A92C0);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", InitMessageQueue);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", DeMessageQueue);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", func_8C0A9440);
-INCLUDE_ASM("asm/nonmatchings/Game/STATE", PurgeMessageQueue);
+
+void PurgeMessageQueue(MessageQueue *In)
+{
+    In->Head = In->Tail = 0;
+}
 
 Message *PeekMessageQueue(MessageQueue *In)
 {
