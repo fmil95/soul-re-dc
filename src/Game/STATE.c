@@ -1,4 +1,3 @@
-/* DC 8C0A92C0, 79 functions. PSX: src/Game/STATE.c */
 #include "Game/STATE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", func_8C0A92C0);
@@ -68,7 +67,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationQueryFrame);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceQueryMode);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationQueryMode);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceSetStartAndEndSegment);
-INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationSetStartAndEndSegment);
+
+void G2EmulationSetStartAndEndSegment(CharacterState *In, int CurrentSection, short Start, short End)
+{
+    G2EmulationInstanceSetStartAndEndSegment(In->CharacterInstance, CurrentSection, Start, End);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceSetTotalSections);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationSetTotalSections);
 INCLUDE_ASM("asm/nonmatchings/Game/STATE", G2EmulationInstanceInitSection);
