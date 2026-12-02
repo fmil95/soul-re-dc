@@ -3,7 +3,21 @@
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_PlayDropSound);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOBS_IsAPushBlockAttached);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOBS_IsAnythingAttached);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", CheckPhysOb);
+
+int CheckPhysOb(Instance *instance)
+{
+    PhysObProperties *Prop;
+
+    Prop = (PhysObProperties *)instance->data;
+
+    if (Prop != NULL)
+    {
+        return Prop->ID == 0xB00B;
+    }
+
+    return 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", CheckPhysObAbility);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", CheckPhysObFamily);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", GetPhysicalAbility);
@@ -39,8 +53,9 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_StopBurning);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_EndBurning);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", StopPhysOb);
 
-void func_8C098820(void)
+void func_8C098820()
 {
+    
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", InitPhysicalObject);
