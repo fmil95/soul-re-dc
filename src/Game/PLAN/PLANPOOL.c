@@ -2,7 +2,11 @@
 
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumNodesInPlan);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_CountBitsSetInLong);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAN/PLANPOOL", PLANPOOL_NumConnectionsExaminedForNode);
+
+int PLANPOOL_NumConnectionsExaminedForNode(PlanningNode *node)
+{
+    return PLANPOOL_CountBitsSetInLong(node->connectionStatus);
+}
 
 int PLANPOOL_NumConnectionsForNode(PlanningNode *node)
 {
