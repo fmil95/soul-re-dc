@@ -1,5 +1,9 @@
 # Soul Reaverse Dreamcasted
 
+<img src="https://i.imgur.com/wkzJT2S.png"/> 
+
+# Description
+
 Matching decompilation of **Legacy of Kain: Soul Reaver** for the Sega Dreamcast
 (NTSC-U v1.000, product T36802N, IP.BIN date 1999-12-20).
 
