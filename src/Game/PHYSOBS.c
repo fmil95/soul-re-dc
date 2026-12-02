@@ -1,4 +1,3 @@
-/* DC 8C0967E0, 75 functions. PSX: src/Game/PHYSOBS.c */
 #include "Game/PHYSOBS.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_PlayDropSound);
@@ -16,7 +15,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", ResetSwitchPhysOb);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", SwitchPhysOb);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", InteractPhysOb);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", ResetOrientation);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", FinishPush);
+
+void FinishPush(Instance *instance)
+{
+    ResetOrientation(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PhysOb_AlignPush);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", FlipPhysOb);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", CanBePickedUp);
