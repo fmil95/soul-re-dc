@@ -82,5 +82,12 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOBS_CheckObjectAxisAlignment);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_CheckSlide);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_CheckSlide2);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_CheckDropOnSlope);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_CheckSlideNormal);
+
+int PHYSOB_CheckSlideNormal(Instance *instance, int x, int y, evPhysicsSlideData **data)
+{
+    PHYSOB_NormalToAxis((short *)&x, (short *)&y);
+
+    return PHYSOB_CheckSlide2(instance, x, y, data);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSOBS", PHYSOB_NormalToAxis);
