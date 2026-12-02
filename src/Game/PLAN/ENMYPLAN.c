@@ -1,4 +1,5 @@
 #include "Game/PLAN/ENMYPLAN.h"
+#include "Game/PLAN/PLANAPI.h"
 
 void ENMYPLAN_InitEnemyPlanPool(void *enemyPlanPool)
 {
@@ -15,7 +16,15 @@ INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_GetInitializedPlanni
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_ReleasePlanningWorkspace);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_WayPointSkipped);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_WayPointReached);
-INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_Replan);
+
+void ENMYPLAN_Replan(EnemyPlanSlotData *planSlot)
+{
+    planSlot->state = JUST_INITIALIZED;
+
+    PLANAPI_DeleteNodesFromPoolByType(ENEMY_NODE);
+    PLANAPI_DeleteNodesFromPoolByType(TARGET_NODE);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_PathClear);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ENMYPLAN_MoveToTargetFinal);
 INCLUDE_ASM("asm/nonmatchings/Game/PLAN/ENMYPLAN", ValidSlotAndState);
