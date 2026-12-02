@@ -1,8 +1,22 @@
-/* DC 8C100740, 22 functions. PSX: src/Game/MONSTER/MONSENSE.c */
 #include "Game/MONSTER/MONSENSE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSENSE", func_8C100740);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSENSE", MONSENSE_FindIR);
+
+MonsterIR *MONSENSE_FindIR(MonsterVars *mv, Instance *instance)
+{
+    MonsterIR *mir;
+
+    for (mir = mv->monsterIRList; mir != NULL; mir = mir->next)
+    {
+        if (mir->instance == instance)
+        {
+            break;
+        }
+    }
+
+    return mir;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSENSE", func_8C1007A0);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSENSE", MONSENSE_See);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONSENSE", MONSENSE_Hear);
