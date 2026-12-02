@@ -25,4 +25,9 @@ void VWRAITH_EmbraceEntry(Instance *instance)
     MON_EmbraceEntry(instance);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/VWRAITH", VWRAITH_Embrace);
+void VWRAITH_Embrace(Instance *instance)
+{
+    MON_Embrace(instance);
+
+    VWRAITH_VerticalMove(instance);
+}
