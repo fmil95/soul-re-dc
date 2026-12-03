@@ -1,14 +1,30 @@
-/* DC 8C088620, 34 functions. PSX: src/Game/GLYPH.c */
 #include "Game/GLYPH.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphInit);
 
-void GlyphCollide(void)
+void GlyphCollide(Instance *instance, GameTracker *gameTracker)
 {
+    (void)instance;
+    (void)gameTracker;
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphProcess);
-INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphQuery);
+
+unsigned long GlyphQuery(Instance *instance, unsigned long query)
+{
+    (void)instance;
+
+    switch (query)
+    {
+    case 24:
+        return 0;
+    case 1:
+        break;
+    }
+
+    return 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphPost);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphSwitchProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphIsGlyphOpen);

@@ -1,4 +1,5 @@
 #include "Game/INSTANCE.h"
+#include "Game/GAMELOOP.h"
 #include "Game/LIST.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA40);
