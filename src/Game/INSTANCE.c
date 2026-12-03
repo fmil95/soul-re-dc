@@ -33,7 +33,26 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B040);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B220);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B2C0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B3C0);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_GetIntroCommand);
+
+INICommand *INSTANCE_GetIntroCommand(INICommand *command, int cmd)
+{
+    if (command != NULL)
+    {
+        while (command->command != 0)
+        {
+            if (command->command != cmd)
+            {
+                command += command->numParameters + 1;
+            }
+            else
+            {
+                return command;
+            }
+        }
+    }
+
+    return 0;
+}
 
 INICommand *INSTANCE_FindIntroCommand(Instance *instance, int cmd)
 {
