@@ -1,10 +1,35 @@
-/* DC 8C10E160, 7 functions. PSX: src/Game/MONSTER/SLUAGH.c */
 #include "Game/MONSTER/SLUAGH.h"
+#include "Game/MONSTER/MONLIB.h"
+#include "Game/MONSTER/MONMSG.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", func_8C10E160);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_DamageEffect);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_DeathEntry);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Death);
+
+void SLUAGH_Death(Instance *instance)
+{
+    if (instance->flags2 & 0x10)
+    {
+        MON_PlayAnim(instance, MONSTER_ANIM_GENERALDEATH, 2);
+    }
+
+    if (instance->flags2 & 0x2)
+    {
+        MonsterVars *mv = (MonsterVars *)instance->extraData;
+
+        if (mv->enemy != NULL)
+        {
+            MON_SwitchState(instance, MONSTER_STATE_FLEE);
+        }
+        else
+        {
+            MON_SwitchState(instance, MONSTER_STATE_IDLE);
+        }
+    }
+
+    MON_DefaultQueueHandler(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_AttackEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Attack);

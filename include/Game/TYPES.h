@@ -2631,6 +2631,7 @@ typedef struct _Instance
     // offset: 0x0148 (4 bytes)
     struct _Instance *LinkParent;
     // offset: 0x014C (4 bytes)
+    void *extraData; // moved to here from 0x016C
     struct _Instance *LinkChild;
     // offset: 0x0150 (4 bytes)
     struct _Instance *LinkSibling;
@@ -2641,7 +2642,7 @@ typedef struct _Instance
     // offset: 0x015C (16 bytes)
     char introName[16];
     // offset: 0x016C
-    void *extraData;
+    // void *extraData;
     // offset: 0x0170
     short constrictAngle;
     // offset: 0x0172
