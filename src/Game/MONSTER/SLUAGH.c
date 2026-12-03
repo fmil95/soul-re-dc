@@ -31,5 +31,19 @@ void SLUAGH_Death(Instance *instance)
     MON_DefaultQueueHandler(instance);
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_AttackEntry);
+void SLUAGH_AttackEntry(Instance *instance)
+{
+    MonsterVars *mv = (MonsterVars *)instance->extraData;
+
+    if (mv->enemy->mirFlags & 0x8)
+    {
+        MON_PlayAnim(instance, MONSTER_ANIM_SOULSUCK, 1);
+
+        mv->auxFlags |= 0x4;
+        return;
+    }
+
+    MON_AttackEntry(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Attack);
