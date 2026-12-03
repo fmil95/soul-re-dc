@@ -1,4 +1,3 @@
-/* DC 8C0A79C0, 25 functions. PSX: src/Game/SPLINE.c */
 #include "Game/SPLINE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", _SplineS2Pos);
@@ -10,7 +9,23 @@ INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineSetDef2FrameNumber);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineIsWhere);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineMultiIsWhere);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", func_8C0A8020);
-INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineGetFirstRot);
+
+G2Quat *SplineGetFirstRot(RSpline *rspline, SplineDef *def)
+{
+    if (rspline == NULL)
+    {
+        return NULL;
+    }
+
+    def->fracCurr = 0;
+
+    def->currkey = 0;
+
+    def->denomFlag = 0;
+
+    return &rspline->key->q;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", SplineGetFirstPoint);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", func_8C0A80E0);
 INCLUDE_ASM("asm/nonmatchings/Game/SPLINE", func_8C0A8140);
