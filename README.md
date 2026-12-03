@@ -4,7 +4,7 @@
 
 ## Description
 
-***Soul Reaverse Dreamcasted*** is a project that seeks to reconstruct the source code of the DC port for the action-adventure classic *Legacy of Kain: Soul Reaver*. This is achieved by disassembling the executable of the game and reverse-engineering the binary's SH-4 instructions back to C language. Due to the lack of debugging symbols for this release, it's necessary to cross-reference with the [PlayStation version](https://github.com/fmil95/soul-re).
+***Soul Reaverse Dreamcasted*** is a project that seeks to reconstruct the source code of the Dreamcast port of the action-adventure classic *Legacy of Kain: Soul Reaver*. This is achieved by disassembling the executable of the game and reverse-engineering the binary's SH-4 instructions back to C language. Due to the lack of debugging symbols for this release, it's necessary to cross-reference with the [PlayStation version](https://github.com/fmil95/soul-re).
 
 Once its fully overhauled, the source code could then be used for many different purposes, including but not limited to: porting the game to other platforms, improving its performance on console hardware, and developing tools for it such as a level editor.
 
@@ -12,14 +12,27 @@ If you're looking for the next game in the series, check the [Soul Reaver 2 deco
 
 ## Setup
 
-Building happens in **WSL/Linux with Wine** (tested: Ubuntu 24.04, wine 9.0).
+> [!IMPORTANT]
+This process is only doable in a Linux environment. If you're on Windows, you can still use WSL.
 
-1. Put the GDI set (`*.gdi`, `track*.bin`, `track*.raw`) in the repo root.
-2. Put the KATANA SDK in `KATANA/` (it must contain `Utl/Dev/Gnu`).
-3. Run:
-   ```sh
-   make setup   # extracts rom/1ST_READ.BIN and installs the toolchain to ~/.local/share/soul-re-dc/gnu
-   make         # builds build/1ST_READ.BIN and checks its SHA-1
-   ```
+Clone the repo as your first step:
+```bash
+git clone https://github.com/fmil95/soul-re-dc.git
+```
 
-These inputs are gitignored and must never be committed.
+Once that is done, place the following set of files which you must provide from your own dump of the game into the root of the freshly-cloned project folder:
+```
+Legacy of Kain - Soul Reaver v1.000 (1999)(EIDOS)(NTSC)(US)[!].gdi
+track01.bin
+track02.raw
+track03.bin
+track04.raw
+track05.bin
+```
+
+When the files are in place, run `make setup` to install the required tools and also to extract the 1ST_READ.BIN file from them. Afterwards, run `make` to build the decomp.
+
+If the process is successful, you should see the following message in the terminal:
+```bash
+build/1ST_READ.BIN: OK (sha1 92b051a490599e062a19b5cbc4ecab83f26428f3)
+```
