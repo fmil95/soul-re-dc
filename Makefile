@@ -22,8 +22,8 @@ all: compare
 
 setup:
 	@gdi='$(GDI)'; \
-	if [ -z "$$gdi" ]; then set -- *.gdi; gdi="$$1"; fi; \
-	if [ ! -f "$$gdi" ]; then echo "error: no .gdi found in $$(pwd) (or pass GDI=path)" >&2; exit 1; fi; \
+	if [ -z "$$gdi" ]; then set -- disk/*.gdi; gdi="$$1"; fi; \
+	if [ ! -f "$$gdi" ]; then echo "error: no .gdi found in disk/ (or pass GDI=path)" >&2; exit 1; fi; \
 	echo "$(PYTHON) tools/extract_gdi.py \"$$gdi\" rom"; \
 	$(PYTHON) tools/extract_gdi.py "$$gdi" rom
 	bash tools/setup_toolchain.sh

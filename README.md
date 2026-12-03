@@ -20,15 +20,17 @@ Clone the repo as your first step:
 git clone https://github.com/fmil95/soul-re-dc.git
 ```
 
-Once that is done, place the following set of files which you must provide from your own dump of the game into the root of the freshly-cloned project folder:
+Once that is done, place the following set of files which you must provide from your own dump of the game into the `disk` folder of the freshly-cloned:
 ```
-Legacy of Kain - Soul Reaver v1.000 (1999)(EIDOS)(NTSC)(US)[!].gdi
+Legacy of Kain - Soul Reaver.gdi
 track01.bin
 track02.raw
 track03.bin
 track04.raw
 track05.bin
 ```
+
+Note: The GDI file can be named differently than in the above list and still be accepted.
 
 When the files are in place, run `make setup` to install the required tools and also to extract the 1ST_READ.BIN file from them. Afterwards, run `make` to build the decomp.
 
