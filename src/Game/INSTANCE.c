@@ -75,10 +75,18 @@ void INSTANCE_BuildStaticShadow(Instance *instance)
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_DefaultInit);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_PlainDeath);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_KillInstance);
 
-void func_8C08CAC0(void)
+void INSTANCE_KillInstance(Instance *instance)
 {
+    if (!(instance->flags & 0x20))
+    {
+        INSTANCE_PlainDeath(instance);
+    }
+}
+
+void func_8C08CAC0()
+{
+
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Query);
