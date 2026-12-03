@@ -47,7 +47,12 @@ int GlyphIsGlyphOpen(Instance *instance)
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsGlyphSet);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsGlyphUsable);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsAnyGlyphSet);
-INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphCost);
+
+int _GlyphCost(GlyphTuneData *glyphtunedata, int glyphNum)
+{
+    return glyphtunedata->glyph_costs[glyphNum - 1];
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", func_8C0889E0);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphDefaultProcess);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", HUD_GetPlayerScreenPt);
