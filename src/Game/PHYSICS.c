@@ -2,7 +2,14 @@
 
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", SetNoPtCollideInFamily);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", ResetNoPtCollideInFamily);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckLineInWorld);
+
+void PHYSICS_CheckLineInWorld(Instance *instance, PCollideInfo *pcollideInfo)
+{
+    pcollideInfo->collideType = 63;
+
+    PHYSICS_CheckLineInWorldMask(instance, pcollideInfo);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckLineInWorldMask);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckLinkedMove);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsDefaultLinkedMoveResponse);
