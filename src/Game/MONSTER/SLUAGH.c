@@ -1,8 +1,11 @@
 #include "Game/MONSTER/SLUAGH.h"
+#include "Game/MONSTER/MONAPI.h"
 #include "Game/MONSTER/MONLIB.h"
 #include "Game/MONSTER/MONMSG.h"
+#include "Game/MONSTER/MONSTER.h"
+#include "Game/FX.h"
 
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", func_8C10E160);
+INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Query);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_DamageEffect);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_Init);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SLUAGH", SLUAGH_DeathEntry);

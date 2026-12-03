@@ -1,13 +1,20 @@
-/* DC 8C08AA40, 53 functions. PSX: src/Game/INSTANCE.c */
 #include "Game/INSTANCE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA40);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA80);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AB20);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08ABA0);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Deactivate);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Reactivate);
 
-void func_8C08ABE0(void)
+void INSTANCE_ForceActive(Instance *instance)
 {
+    if (instance->flags2 & 0x1)
+    {
+        INSTANCE_Reactivate(instance);
+    }
+}
+
+void INSTANCE_DeactivatedProcess()
+{
+
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AC00);
