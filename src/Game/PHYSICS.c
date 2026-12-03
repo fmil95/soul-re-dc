@@ -1,4 +1,3 @@
-/* DC 8C092FC0, 40 functions. PSX: src/Game/PHYSICS.c */
 #include "Game/PHYSICS.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", SetNoPtCollideInFamily);
@@ -38,6 +37,13 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckForObjectCollide);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckForValidMove);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckFaceStick);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_CheckDontGrabEdge);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_GenericLineCheckSetup);
+
+void PHYSICS_GenericLineCheckSetup(short x, short y, short z, SVECTOR *inVec)
+{
+    inVec->vx = x;
+    inVec->vy = y;
+    inVec->vz = z;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_GenericLineCheck);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PHYSICS_GenericLineCheckMask);
