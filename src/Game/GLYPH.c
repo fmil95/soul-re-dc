@@ -36,7 +36,14 @@ void GlyphPost(Instance *instance, unsigned long message, unsigned long messageD
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphSwitchProcess);
-INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphIsGlyphOpen);
+
+int GlyphIsGlyphOpen(Instance *instance)
+{
+    GlyphData *data = (GlyphData *)instance->extraData;
+
+    return data->glyph_open;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsGlyphSet);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsGlyphUsable);
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", _GlyphIsAnyGlyphSet);
