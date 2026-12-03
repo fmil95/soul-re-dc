@@ -1,4 +1,5 @@
 #include "Game/INSTANCE.h"
+#include "Game/LIST.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA40);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Deactivate);
@@ -20,8 +21,13 @@ void INSTANCE_DeactivatedProcess()
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AC00);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AE00);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AEA0);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AF00);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AFE0);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_InstanceGroupNumber);
+
+void INSTANCE_InsertInstanceGroup(InstanceList *list, Instance *instance)
+{
+    LIST_InsertFunc(&list->group[INSTANCE_InstanceGroupNumber(instance)], &instance->node);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B020);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B040);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B220);
