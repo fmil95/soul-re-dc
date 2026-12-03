@@ -1,4 +1,3 @@
-/* DC 8C0F7A60, 13 functions. PSX: src/Game/MONSTER/MBMISS.c */
 #include "Game/MONSTER/MBMISS.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", func_8C0F7A60);
@@ -13,4 +12,13 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", WCBEGG_ExplodeCollide);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", WCBEGG_Collide);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", WALBOSC_AnimCallback);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", WALBOSC_Collide);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MBMISS", func_8C0F84C0);
+
+void WALBOSC_Message(Instance *instance, unsigned long message, unsigned long data)
+{
+    if ((message == 0x1000017) && (data == 0))
+    {
+        COLLIDE_SegmentCollisionOff(instance, 1); 
+
+        instance->flags2 |= 0x20000000;
+    }
+}

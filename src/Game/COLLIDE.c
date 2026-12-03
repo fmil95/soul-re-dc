@@ -45,7 +45,7 @@ INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06A680);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06A6E0);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06A780);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06A940);
-INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06A9A0);
+INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", COLLIDE_SegmentCollisionOff);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06AA20);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06AAC0);
 INCLUDE_ASM("asm/nonmatchings/Game/COLLIDE", func_8C06ABC0);
