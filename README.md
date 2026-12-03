@@ -6,7 +6,7 @@
 
 ***Soul Reaverse Dreamcasted*** is a project that seeks to reconstruct the source code of the Dreamcast port of the action-adventure classic *Legacy of Kain: Soul Reaver*. This is achieved by disassembling the executable of the game and reverse-engineering the binary's SH-4 instructions back to C language. Due to the lack of debugging symbols for this release, it's necessary to cross-reference with the [PlayStation version](https://github.com/fmil95/soul-re).
 
-Once its fully overhauled, the source code could then be used for many different purposes, including but not limited to: porting the game to other platforms, improving its performance on console hardware, and developing tools for it such as a level editor.
+Once its fully overhauled, the source code could then be used for many different purposes, including but not limited to: porting the game to other platforms, analyzing and studying program behavior, and developing tools for it such as a level editor.
 
 If you're looking for the next game in the series, check the [Soul Reaver 2 decompilation project](https://github.com/fmil95/soul-re2).
 
