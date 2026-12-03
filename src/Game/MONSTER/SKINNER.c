@@ -1,4 +1,6 @@
 #include "Game/MONSTER/SKINNER.h"
+#include "Game/MONSTER/MONLIB.h"
+#include "Game/MONSTER/MONSENSE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", func_8C10D680);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", func_8C10D860);
@@ -13,7 +15,18 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_BurrowInEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_BurrowIn);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_GetBurrowDest);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_CalcBurrowingMove);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_PupateEntry);
+
+void SKINNER_PupateEntry(Instance *instance)
+{
+    MonsterVars *mv = (MonsterVars *)instance->extraData; // not from debug symbols
+
+    MON_PupateEntry(instance);
+
+    MON_TurnOffBodySpheres(instance);
+
+    mv->auxFlags |= 0x4;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_Pupate);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_PursueEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_Pursue);
