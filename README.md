@@ -13,7 +13,7 @@ If you're looking for the decompilation of the next game in the series, check th
 ## Setup
 
 > [!IMPORTANT]
-This process is only doable in a Linux environment. If you're on Windows, use WSL.
+This process is only doable in a **Linux** environment. If you're on **Windows**, use WSL.
 
 Clone the repo as your first step:
 ```bash
@@ -32,7 +32,7 @@ track05.bin
 
 *The GDI file doesn't have to be strictly named like that, it gets looked up by its extension instead. 
 
-With the files in place, run `make setup` to install the required tools and also to extract the 1ST_READ.BIN and IP.BIN files from the GD-ROM. Afterwards, place your own copy of the **Katana R9** SDK (which contains the libs and compiler) in the `KATANA` folder and run `make` to build the decomp. 
+With the files in place, run `make setup` to install the required tools and also to extract the **1ST_READ.BIN** and **IP.BIN** files from the GD-ROM. Afterwards, place your own copy of the **Katana SDK R9** (which contains the libs and compiler) in the `KATANA` folder and run `make` to build the decomp. 
 
 If the steps have been followed correctly, you should see the following message in the terminal:
 ```bash
