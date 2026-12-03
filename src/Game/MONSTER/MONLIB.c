@@ -1,4 +1,3 @@
-/* DC 8C0FA080, 90 functions. PSX: src/Game/MONSTER/MONLIB.c */
 #include "Game/MONSTER/MONLIB.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOffWeaponSpheres);
@@ -6,7 +5,13 @@ INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOnWeaponSpheres);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOnWeaponSphere);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOffBodySpheres);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOnBodySpheres);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOffAllSpheres);
+
+void MON_TurnOffAllSpheres(Instance *instance)
+{
+    MON_TurnOffWeaponSpheres(instance);
+    MON_TurnOffBodySpheres(instance);
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_TurnOnAllSpheres);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", func_8C0FA400);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/MONLIB", MON_SwitchState);
