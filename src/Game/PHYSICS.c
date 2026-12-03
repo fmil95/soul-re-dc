@@ -25,7 +25,21 @@ INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckBlockers);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckSwim);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsDefaultCheckSwimResponse);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsForceSetWater);
-INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckLOS);
+
+int PhysicsCheckLOS(Instance *instance, long Data, int Mode)
+{
+    PCollideInfo CInfo;
+
+    (void)Mode;
+
+    CInfo.oldPoint = (SVECTOR*)&((evPhysicsLOSData *)Data)->origin;
+    CInfo.newPoint = (SVECTOR*)&((evPhysicsLOSData *)Data)->destination;
+
+    PHYSICS_CheckLineInWorld(instance, &CInfo);
+
+    return CInfo.type == 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckDropHeight);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", PhysicsCheckDropOff);
 INCLUDE_ASM("asm/nonmatchings/Game/PHYSICS", func_8C0957C0);
