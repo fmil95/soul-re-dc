@@ -92,7 +92,33 @@ void func_8C08CAC0()
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Query);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Post);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Broadcast);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_InPlane);
+
+int INSTANCE_InPlane(Instance *instance, int plane)
+{
+    int ret = 0;
+
+    if (instance->object != NULL)
+    {
+        if (!(instance->object->oflags2 & 0x2000000))
+        {
+            ret = 1;
+        }
+        else if (!(instance->flags2 & 0x8000000))
+        {
+            if (plane == 0)
+            {
+                ret = 1;
+            }
+        }
+        else if (plane != 0)
+        {
+            ret = 1;
+        }
+    }
+
+    return ret;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CC60);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithID);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CCE0);
