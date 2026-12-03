@@ -38,3 +38,11 @@ If the steps have been followed correctly, you should see the following message 
 ```bash
 build/1ST_READ.BIN: OK (sha1 92b051a490599e062a19b5cbc4ecab83f26428f3)
 ```
+
+## Contact
+
+<img src="https://i.imgur.com/j2y3iXL.png"/> 
+
+For more discussion, join my Discord server which has a dedicated **#soul-re** channel to talk about this project and its PSX counterpart:
+
+[![Join the Discord](https://dcbadge.limes.pink/api/server/https://discord.gg/NBFRhENhhj)](https://discord.gg/NBFRhENhhj)
