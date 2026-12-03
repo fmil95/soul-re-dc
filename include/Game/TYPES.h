@@ -2611,6 +2611,7 @@ typedef struct _Instance
     // offset: 0x0114
     void *additionalDrawFunc;
     // offset: 0x0118
+    PlaneConstants halvePlane; // moved to here from 0x0134
     unsigned long (*queryFunc)();
     // offset: 0x011C
     void (*messageFunc)();
@@ -2625,7 +2626,7 @@ typedef struct _Instance
     // offset: 0x0130 (4 bytes)
     Terrain *waterFaceTerrain;
     // offset: 0x0134 (12 bytes)
-    PlaneConstants halvePlane;
+    // PlaneConstants halvePlane;
     // offset: 0x0140 (8 bytes)
     SVector splitPoint;
     // offset: 0x0148 (4 bytes)

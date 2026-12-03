@@ -1,4 +1,5 @@
 #include "Game/GLYPH.h"
+#include "Game/STATE.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/GLYPH", GlyphInit);
 

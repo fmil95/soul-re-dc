@@ -1,10 +1,14 @@
-/* DC 8C10D680, 16 functions. PSX: src/Overlays/skinner/skinner.c */
 #include "Game/MONSTER/SKINNER.h"
 
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", func_8C10D680);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", func_8C10D860);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", func_8C10D8A0);
-INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", FX_StopInstanceBurrow);
+
+void FX_StopInstanceBurrow(Instance *instance)
+{
+    instance->halvePlane.flags = 0;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_BurrowInEntry);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_BurrowIn);
 INCLUDE_ASM("asm/nonmatchings/Game/MONSTER/SKINNER", SKINNER_GetBurrowDest);
