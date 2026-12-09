@@ -45,7 +45,27 @@ void INSTANCE_Deactivate(Instance *instance)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Reactivate);
+void INSTANCE_Reactivate(Instance *instance)
+{
+    Object *object = instance->object;
+
+    instance->flags2 &= ~0x1;
+
+    if (instance->flags & 0x40000)
+    {
+        instance->flags  &= ~0x40000;
+        instance->flags2 |=  0x20000000;
+    }
+    else
+    {
+        instance->flags2 &= ~0x20000000;
+    }
+
+    if ((object->animList != NULL) && !(object->oflags2 & 0x40000000))
+    {
+        G2Anim_Restore(&instance->anim);
+    }
+}
 
 void INSTANCE_ForceActive(Instance *instance)
 {
