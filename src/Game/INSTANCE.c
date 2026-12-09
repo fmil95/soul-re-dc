@@ -287,7 +287,19 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_LinkToParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkFromParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkChildren);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UpdateFamilyStreamUnitID);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_ReallyRemoveAllChildren);
+
+void INSTANCE_ReallyRemoveAllChildren(Instance *instance)
+{
+    Instance *child, *sibling;
+
+    for (child = instance->LinkChild; child != NULL; child = sibling)
+    {
+        sibling = child->LinkSibling;
+
+        INSTANCE_ReallyRemoveAllChildren(child);
+        INSTANCE_ReallyRemoveInstance(gameTrackerX.instanceList, child, 0);
+    }
+}
 
 Instance *INSTANCE_GetChildLinkedToSegment(Instance *instance, int segment)
 {
