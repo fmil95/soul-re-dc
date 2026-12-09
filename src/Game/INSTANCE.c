@@ -121,7 +121,26 @@ int INSTANCE_InPlane(Instance *instance, int plane)
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CC60);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithID);
+
+long INSTANCE_FindWithID(long uniqueID)
+{
+    Instance *instance, *next;
+    long ret = 0;
+
+    for (instance = gameTrackerX.instanceList->first; instance != NULL; instance = next)
+    {
+        next = instance->next;
+
+        if (instance->introUniqueID == uniqueID)
+        {
+            ret = 1;
+            break;
+        }
+    }
+
+    return ret;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CCE0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithName);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CE80);

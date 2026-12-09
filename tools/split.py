@@ -72,7 +72,21 @@ def split_functions(rom, vram, start, stop, seg, cfg):
         sys.exit(f"{seg['functions']}: functions must start at {start:#x} and stay below {stop:#x}")
     listing = disassembly_listing(rom, vram, start, stop, seg["name"])
     libs = lib_symbols(rom, cfg["binary"].get("katana", "KATANA"), {n for _, _, n in funcs})
-    files, data_syms, written = gen_asm.generate(rom, seg["functions"], listing=listing, lib_names=libs)
+    # Game data names (config/symbols.txt: hand-written, and imported from PSX by tools/psx_globals.py).
+    # A name that is already a function or SDK symbol would be defined twice, so it is skipped.
+    from symbols_file import read_symbols
+    taken = {n for _, _, n in funcs} | set(libs.values())
+    data_names = []
+    for e in read_symbols("config/symbols.txt"):
+        if e["name"] in taken:
+            print(f"warning: config/symbols.txt: {e['name']} is already a function or SDK symbol; skipped")
+            continue
+        data_names.append((e["addr"], e["size"], e["name"]))
+    files, data_syms, written = gen_asm.generate(rom, seg["functions"], listing=listing, lib_names=libs,
+                                                 data_names=data_names)
+    # Every name is defined for the linker, also those no asm references yet (C code may use them).
+    for addr, _size, nm in data_names:
+        data_syms["_" + nm] = addr
     # Target objects for asm-differ (expected/build/src/<file>.o, `make expected`): the original asm of every
     # function of the file, whatever the C currently contains.
     by_file = {}

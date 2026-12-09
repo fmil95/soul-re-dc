@@ -17,7 +17,7 @@ CFLAGS   := -ml -m4-single-only -O2 -fno-delayed-branch
 CPPFLAGS := -Iinclude -DTARGET_DC
 ASFLAGS  := -little
 
-.PHONY: all setup split compare clean psx-match gen-c update-c sdk expected
+.PHONY: all setup split compare clean psx-match psx-globals gen-c update-c sdk expected
 all: compare
 
 setup:
@@ -31,7 +31,7 @@ setup:
 split: build/$(NAME).ld
 
 # Also generates asm/nonmatchings/**.s from config/functions.csv.
-build/$(NAME).ld build/$(NAME).objs: $(CONFIG) config/functions.csv $(wildcard config/sdk_symbols.csv) tools/split.py tools/gen_asm.py rom/1ST_READ.BIN
+build/$(NAME).ld build/$(NAME).objs: $(CONFIG) config/functions.csv $(wildcard config/sdk_symbols.csv config/symbols.txt) tools/split.py tools/gen_asm.py rom/1ST_READ.BIN
 	$(PYTHON) tools/split.py $(CONFIG)
 
 # Create src/**/*.c (INCLUDE_ASM stubs) for files in config/functions.csv that don't exist yet.
@@ -49,12 +49,17 @@ sdk:
 	$(PYTHON) tools/gen_sdk_symbols.py $(CONFIG)
 
 .SECONDEXPANSION:
-HEADERS := $(shell find include -name '*.h' 2>/dev/null)
 # The gcc driver (not cpp/cc1 directly) so predefines and the compiler's own <stdarg.h> match the original build.
-build/src/%.o: src/%.c $$(wildcard asm/nonmatchings/$$*/*.s) $(HEADERS) | build/$(NAME).ld
+# Each object depends only on the headers its C file includes (build/src/<file>.d, tools/cdeps.py), so after
+# the first build only files whose source, headers or INCLUDE_ASM'd asm changed are recompiled.
+build/src/%.o: src/%.c $$(wildcard asm/nonmatchings/$$*/*.s) | build/$(NAME).ld
 	@mkdir -p $(dir $@)
 	$(DCTOOL) gcc -S $(CFLAGS) $(CPPFLAGS) $< -o build/src/$*.s
 	$(DCTOOL) as $(ASFLAGS) -o $@ build/src/$*.s
+# The .d files are made (and remade when the C file or one of its headers changes) before anything compiles.
+build/src/%.d: src/%.c
+	@mkdir -p $(dir $@)
+	@$(PYTHON) tools/cdeps.py $< build/src/$*.o $(filter -I%,$(CPPFLAGS)) > $@
 
 # asm-differ targets (tools/asmdiff.sh): each game file assembled from its original asm only.
 EXPECTED = $(patsubst build/src/%.o,expected/build/src/%.o,$(filter build/src/%,$(OBJS)))
@@ -71,6 +76,7 @@ build/asm/%.o: asm/%.s
 -include build/$(NAME).deps
 build/$(NAME).deps: build/$(NAME).objs
 	@echo "OBJS := $$(tr '\n' ' ' < $<)" > $@
+-include $(patsubst %.o,%.d,$(filter build/src/%,$(OBJS)))
 
 build/$(NAME).elf: build/$(NAME).ld $(OBJS)
 	$(DCTOOL) ld -m shlelf -T build/$(NAME).ld -o $@ $(OBJS) -Map build/$(NAME).map
@@ -85,6 +91,10 @@ compare: $(TARGET)
 PSX ?= $(HOME)/soul-re
 psx-match:
 	$(PYTHON) tools/psx_match.py --psx "$(PSX)" --out config
+
+# Name game globals after the PSX decomp's (config/symbols.txt; hand-written entries are kept).
+psx-globals:
+	$(PYTHON) tools/psx_globals.py --psx "$(PSX)"
 
 clean:
 	rm -rf build

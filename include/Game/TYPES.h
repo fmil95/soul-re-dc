@@ -2495,7 +2495,7 @@ typedef struct EventAliasCommandStruct
     short speed;
 } EventAliasCommandStruct;
 
-// size: 0x29C
+// size: 0x268 
 typedef struct _Instance
 {
     // offset: 0x0000 (8 bytes)
@@ -2584,129 +2584,103 @@ typedef struct _Instance
     Normal wNormal;
     // offset: 0x00E0 (8 bytes)
     SVector offset;
-    // offset: 0x00E8
-    void *dsignal;
-    // offset: 0x00EC
-    void *shadow0;
-    // offset: 0x00F0
-    void *shadow1;
-    // offset: 0x00F4
-    void *extraLight;
-    // offset: 0x00F8 (6 bytes)
-    Position extraLightDir;
-    // offset: 0x00FE
-    short extraLightScale;
-    // offset: 0x0100 (4 bytes)
+    // offset: 0x00E8 (4 bytes)
     HModel *hModelList;
-    // offset: 0x0104
+    // offset: 0x00EC 
     short fadeValue;
-    // offset: 0x0106
+    // offset: 0x00EE 
     short lightMatrix;
-    // offset: 0x0108
+    // offset: 0x00F0 
     void (*processFunc)();
-    // offset: 0x010C
+    // offset: 0x00F4 
     void (*collideFunc)();
-    // offset: 0x0110
+    // offset: 0x00F8 
     void (*additionalCollideFunc)();
-    // offset: 0x0114
-    void *additionalDrawFunc;
-    // offset: 0x0118
-    PlaneConstants halvePlane; // moved to here from 0x0134
+    // offset: 0x00FC 
     unsigned long (*queryFunc)();
-    // offset: 0x011C
+    // offset: 0x0100 
     void (*messageFunc)();
-    // offset: 0x0120 (6 bytes)
+    // offset: 0x0104 (6 bytes)
     Position shadowPosition;
-    // offset: 0x0126
+    // offset: 0x010A 
     short currentModel;
-    // offset: 0x0128 (4 bytes)
+    // offset: 0x010C (4 bytes)
     TFace *waterFace;
-    // offset: 0x012C (4 bytes)
+    // offset: 0x0110 (4 bytes)
     TFace *oldWaterFace;
-    // offset: 0x0130 (4 bytes)
+    // offset: 0x0114 (4 bytes)
     Terrain *waterFaceTerrain;
-    // offset: 0x0134 (12 bytes)
-    // PlaneConstants halvePlane;
-    // offset: 0x0140 (8 bytes)
+    // offset: 0x0118 (12 bytes)
+    PlaneConstants halvePlane;
+    // offset: 0x0124 (8 bytes)
     SVector splitPoint;
-    // offset: 0x0148 (4 bytes)
+    // offset: 0x012C (4 bytes)
     struct _Instance *LinkParent;
-    // offset: 0x014C (4 bytes)
-    void *extraData; // moved to here from 0x016C
+    // offset: 0x0130 (4 bytes)
     struct _Instance *LinkChild;
-    // offset: 0x0150 (4 bytes)
+    // offset: 0x0134 (4 bytes)
     struct _Instance *LinkSibling;
-    // offset: 0x0154
+    // offset: 0x0138 
     long ParentLinkNode;
-    // offset: 0x0158
+    // offset: 0x013C 
     void *InstanceState;
-    // offset: 0x015C (16 bytes)
-    char introName[16];
-    // offset: 0x016C
-    // void *extraData;
-    // offset: 0x0170
+    // offset: 0x0140 (12 bytes)
+    char introName[12];
+    // offset: 0x014C 
+    void *extraData;
+    // offset: 0x0150 
     short constrictAngle;
-    // offset: 0x0172
+    // offset: 0x0152 
     short petrifyValue;
-    // offset: 0x0174
+    // offset: 0x0154 
     long xVel;
-    // offset: 0x0178
+    // offset: 0x0158
     long yVel;
-    // offset: 0x017C
+    // offset: 0x015C 
     long zVel;
-    // offset: 0x0180
+    // offset: 0x0160 
     long xAccl;
-    // offset: 0x0184
+    // offset: 0x0164 
     long yAccl;
-    // offset: 0x0188
+    // offset: 0x0168 
     long zAccl;
-    // offset: 0x018C
+    // offset: 0x016C 
     long maxXVel;
-    // offset: 0x0190
+    // offset: 0x0170 
     long maxYVel;
-    // offset: 0x0194
+    // offset: 0x0174 
     long maxZVel;
-    // offset: 0x0198
+    // offset: 0x0178 
     long currentMainState;
-    // offset: 0x019C
-    long currentSubState;
-    // offset: 0x01A0
+    // offset: 0x017C 
     long work0;
-    // offset: 0x01A4
+    // offset: 0x0180 
     long work1;
-    // offset: 0x01A8
+    // offset: 0x0184 
     long work2;
-    // offset: 0x01AC
+    // offset: 0x0188 
     long work3;
-    // offset: 0x01B0
+    // offset: 0x018C 
     long work4;
-    // offset: 0x01B4
+    // offset: 0x0190 
     long work5;
-    // offset: 0x01B8
-    long work6;
-    // offset: 0x01BC
-    long work7;
-    // offset: 0x01C0
-    long work8;
-    // offset: 0x01C4
-    long work9;
-    // offset: 0x01C8 (180 bytes)
+    // offset: 0x0194 (180 bytes)
     G2Anim anim;
-    // offset: 0x027C (4 bytes)
+    // offset: 0x0248 (4 bytes)
     G2Bool(*rebuildCallback)();
-    // offset: 0x0280
+    // offset: 0x024C 
     short splineFlags;
-    // offset: 0x0282
+    // offset: 0x024E 
     short targetFrame;
-    // offset: 0x0284
+    // offset: 0x0250 
     short clipBeg;
-    // offset: 0x0286
+    // offset: 0x0252 
     short clipEnd;
-    // offset: 0x0288 (12 bytes)
+    // offset: 0x0254 (12 bytes)
     EventAliasCommandStruct aliasCommand;
-    // offset: 0x0294
+    // offset: 0x0260 
     long light_color;
-    // offset: 0x0298 (4 bytes)
+    // offset: 0x0264 (4 bytes)
     CVECTOR *perVertexColor;
 } Instance;
 

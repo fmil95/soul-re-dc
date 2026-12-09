@@ -10,6 +10,7 @@ Each function is emitted for the KATANA SDK gas (binutils 2.9), which must repro
 
 Library entry point: generate(rom, functions_csv, listing=None, lib_names=None) -> (files, data_symbols)
 """
+import bisect
 import csv
 import os
 import re
@@ -43,10 +44,14 @@ def parse_listing(path, base):
     return out
 
 
-def generate(rom, functions_csv, asm_root="asm/nonmatchings", listing=None, lib_names=None):
+def generate(rom, functions_csv, asm_root="asm/nonmatchings", listing=None, lib_names=None, data_names=None):
+    """data_names: [(addr, size, name)] for game data (config/symbols.txt); a reference inside a sized variable
+    is written name+0xOFF."""
     funcs = read_functions(functions_csv)
     names = {a: n for a, _, n in funcs}
     lib_names = lib_names or {}
+    data = sorted(data_names or [])
+    data_starts = [d[0] for d in data]
     comments = parse_listing(listing, GAME_TEXT[0])
     data_syms = {}
     files = []  # ordered unique file list
@@ -54,11 +59,23 @@ def generate(rom, functions_csv, asm_root="asm/nonmatchings", listing=None, lib_
     def hw(a):
         return struct.unpack_from("<H", rom, a - VRAM)[0]
 
+    def data_name(v):
+        i = bisect.bisect_right(data_starts, v) - 1
+        if i >= 0:
+            a, size, name = data[i]
+            if a <= v < a + max(size, 1):
+                data_syms["_" + name] = a
+                return f"_{name}" + (f"+0x{v - a:X}" if v != a else "")
+        return None
+
     def sym_for(v):
         if v in names:
             return "_" + names[v]
         if v in lib_names:
             return "_" + lib_names[v]
+        dn = data_name(v)
+        if dn:
+            return dn
         if VRAM <= v < RAM_END and not (GAME_TEXT[0] <= v < GAME_TEXT[1]):
             s = f"_D_{v:08X}"
             data_syms[s] = v
