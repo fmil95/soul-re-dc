@@ -2,7 +2,21 @@
 #include "Game/GAMELOOP.h"
 #include "Game/LIST.h"
 
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AA40);
+void INSTANCE_ClearTfaces(Instance *instance)
+{
+    instance->oldWaterFace     = NULL;
+    instance->waterFace        = NULL;
+    instance->waterFaceTerrain = NULL;
+
+    instance->tface      = NULL;
+    instance->oldTFace   = NULL;
+    instance->tfaceLevel = NULL;
+
+    instance->cachedTFace      = -1;
+    instance->cachedBSPTree    = 0;
+    instance->cachedTFaceLevel = NULL;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Deactivate);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Reactivate);
 
