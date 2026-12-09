@@ -1,4 +1,5 @@
 #include "Game/INSTANCE.h"
+#include "Game/G2/ANIMG2.h"
 #include "Game/GAMELOOP.h"
 #include "Game/LIST.h"
 
@@ -17,7 +18,33 @@ void INSTANCE_ClearTfaces(Instance *instance)
     instance->cachedTFaceLevel = NULL;
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Deactivate);
+void INSTANCE_Deactivate(Instance *instance)
+{
+    Object *object = instance->object;
+
+    if (!(gameTrackerX.streamFlags & 0x2000000))
+    {
+        instance->flags2 |= 0x1;
+
+        if (instance->flags2 & 0x20000000)
+        {
+            instance->flags  |=  0x40000;
+        }
+        else
+        {
+            instance->flags  &= ~0x40000;
+            instance->flags2 |=  0x20000000;
+        }
+
+        if ((object->animList != NULL) && !(object->oflags2 & 0x40000000))
+        {
+            G2Anim_Free(&instance->anim);
+        }
+
+        INSTANCE_ClearTfaces(instance);
+    }
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Reactivate);
 
 void INSTANCE_ForceActive(Instance *instance)
