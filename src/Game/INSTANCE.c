@@ -2,6 +2,7 @@
 #include "Game/G2/ANIMG2.h"
 #include "Game/GAMELOOP.h"
 #include "Game/LIST.h"
+#include "Game/SAVEINFO.h"
 
 void INSTANCE_ClearTfaces(Instance *instance)
 {
@@ -126,7 +127,43 @@ void INSTANCE_CleanUpInstanceList(InstanceList *list, long reset)
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B2C0);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B3C0);
+
+long INSTANCE_Introduced(Intro *intro, short streamUnitID)
+{
+    Instance *instance, *next;
+    long ret = 0;
+
+    for (instance = gameTrackerX.instanceList->first; instance != NULL; instance = next)
+    {
+        next = instance->next;
+
+        if (intro->UniqueID == instance->introUniqueID)
+        {
+            ret = 1;
+
+            intro->flags |= 0x8;
+            break;
+        }
+    }
+
+    if (ret == 0)
+    {
+        if (SAVE_HasSavedIntro(intro, streamUnitID) != 0)
+        {
+            intro->flags |= 0x8;
+
+            ret = 1;
+        }
+        else if (SAVE_IsIntroDeadDead(intro) != 0)
+        {
+            intro->flags |= 0x8;
+
+            ret = 1;
+        }
+    }
+
+    return ret;
+}
 
 INICommand *INSTANCE_GetIntroCommand(INICommand *command, int cmd)
 {
