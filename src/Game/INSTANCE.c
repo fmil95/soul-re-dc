@@ -80,9 +80,9 @@ void INSTANCE_DeactivatedProcess()
 
 }
 
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AC00);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AE00);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08AEA0);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_DeactivateFarInstances);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_InitInstanceList);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_NewInstance);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_InstanceGroupNumber);
 
 void INSTANCE_InsertInstanceGroup(InstanceList *list, Instance *instance)
@@ -91,8 +91,40 @@ void INSTANCE_InsertInstanceGroup(InstanceList *list, Instance *instance)
 }
 
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B020);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B040);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B220);
+INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_ReallyRemoveInstance);
+
+void INSTANCE_CleanUpInstanceList(InstanceList *list, long reset)
+{
+    Instance *instance, *next;
+
+    for (instance = list->first; instance != NULL; instance = next)
+    {
+        next = instance->next;
+
+        if (!(instance->flags & 0x400))
+        {
+            if (instance->flags & 0x20)
+            {
+                instance->flags |= 0x20;
+            }
+        }
+        else if (instance->flags & 0x20)
+        {
+            instance->flags &= ~0x20;
+        }
+    }
+
+    for (instance = list->first; instance != NULL; instance = next)
+    {
+        next = instance->next;
+
+        if (instance->flags & 0x20)
+        {
+            INSTANCE_ReallyRemoveInstance(list, instance, reset);
+        }
+    }
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B2C0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08B3C0);
 
