@@ -288,7 +288,21 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkFromParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkChildren);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UpdateFamilyStreamUnitID);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_ReallyRemoveAllChildren);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_GetChildLinkedToSegment);
+
+Instance *INSTANCE_GetChildLinkedToSegment(Instance *instance, int segment)
+{
+    Instance *child;
+
+    for (child = instance->LinkChild; child != NULL; child = child->LinkSibling)
+    {
+        if (child->ParentLinkNode == segment)
+        {
+            break;
+        }
+    }
+
+    return child;
+}
 
 int INSTANCE_Linked(Instance *instance1, Instance *instance2)
 {
