@@ -3,6 +3,7 @@
 #include "Game/GAMELOOP.h"
 #include "Game/LIST.h"
 #include "Game/SAVEINFO.h"
+#include "Game/STREAM.h"
 
 void INSTANCE_ClearTfaces(Instance *instance)
 {
@@ -274,7 +275,27 @@ long INSTANCE_FindWithID(long uniqueID)
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CCE0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithName);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CE80);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindIntro);
+
+Intro *INSTANCE_FindIntro(long areaID, long introUniqueID)
+{
+    Intro *ret = NULL;
+    long i;
+    Level *level = STREAM_GetLevelWithID(areaID);
+
+    if (level != NULL)
+    {
+        for (i = 0; i < level->numIntros; i++)
+        {
+            if (introUniqueID == level->introList[i].UniqueID)
+            {
+                ret = &level->introList[i];
+                break;
+            }
+        }
+    }
+
+    return ret;
+}
 
 Instance *INSTANCE_Find(long introUniqueID)
 {
