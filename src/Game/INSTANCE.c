@@ -285,7 +285,23 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_SpatialRelationships);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_SetStatsData);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_LinkToParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkFromParent);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkChildren);
+
+void INSTANCE_UnlinkChildren(Instance *instance)
+{
+    Instance *child, *sibling;
+
+    for (child = instance->LinkChild; child != NULL; child = sibling)
+    {
+        sibling = child->LinkSibling;
+
+        INSTANCE_Post(instance, 0x100013, (long)child);
+
+        child->LinkParent  = NULL;
+        child->LinkSibling = NULL;
+    }
+
+    instance->LinkChild = NULL;
+}
 
 void INSTANCE_UpdateFamilyStreamUnitID(Instance *instance)
 {
