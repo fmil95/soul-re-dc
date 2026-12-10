@@ -275,7 +275,22 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CCE0);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindWithName);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08CE80);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_FindIntro);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_Find);
+
+Instance *INSTANCE_Find(long introUniqueID)
+{
+    Instance *instance;
+
+    for (instance = gameTrackerX.instanceList->first; instance != NULL; instance = instance->next)
+    {
+        if (instance->introUniqueID == introUniqueID)
+        {
+            break;
+        }
+    }
+
+    return instance;
+}
+
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_IntroduceSavedInstance);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_IntroduceSavedInstanceWithIntro);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", func_8C08D820);
