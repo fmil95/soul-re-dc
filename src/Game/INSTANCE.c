@@ -286,7 +286,18 @@ INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_SetStatsData);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_LinkToParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkFromParent);
 INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UnlinkChildren);
-INCLUDE_ASM("asm/nonmatchings/Game/INSTANCE", INSTANCE_UpdateFamilyStreamUnitID);
+
+void INSTANCE_UpdateFamilyStreamUnitID(Instance *instance)
+{
+    Instance *child;
+
+    for (child = instance->LinkChild; child != NULL; child = child->LinkSibling)
+    {
+        child->currentStreamUnitID = instance->currentStreamUnitID;
+
+        INSTANCE_UpdateFamilyStreamUnitID(child);
+    }
+}
 
 void INSTANCE_ReallyRemoveAllChildren(Instance *instance)
 {
